@@ -142,18 +142,23 @@
       "check": "ok"
     },
     "part3": {
-      "prompt": "Part-separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding hairless character upper-body crop four times on flat pure magenta (#FF00FF) (pairs such as cells 1-2 and cells 3-4 may frame different regions of the character; stay strictly pixel-locked to each cell's own crop in reference image 1).\nReference image 2 and Reference image 3 show the full character (with hair and hairless) as ground truth for every shape, seam, color, and line weight.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom out, shrink, enlarge, rotate, or redraw a miniature version of the part.\nIn each cell, keep ONLY the single named part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero texture, zero leftover skin, zero neighboring clothes or ink lines.\nNatural boundaries: follow the drawing's exact natural contours (complete anime hair strands to their pointed tips, exact garment seams, exact cuffs) — NEVER slice straight vertically or horizontally across a hair strand or fold.\nComplete occluded overlap: where another part covered the named part, continue the named part smoothly underneath with matching line weight and flat shading so no gap opens in motion — without drawing a false border line across the hidden edge (e.g., never draw a chin outline across the top of a neck).\nPreserve exact local shading tint: cool/blue-tinted shadow on a white jacket stays blue-tinted (never whiten shaded fabric); never invent knit/fabric texture or extra folds.\nCrisp edges against pure magenta: zero glow, zero halo, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named part does not exist on this character, leave that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. Bare neck ONLY: keep ONLY the bare neck skin and its exact original lightness/shadow gradient from behind the chin down below the collar (chin shadow fades naturally into lighter skin downward — NEVER darken the whole neck uniformly). Extend plain neck skin smoothly upward behind the chin with NO chin or jawline outline drawn across the top, and slightly downward under the collar. Erase the head, face, ears, collar, clothes, and arms to flat pure magenta.\n2. Inner top ONLY (or whole top if no open outer garment): keep the inner shirt, front collar flaps, sweater, or blouse on the trunk in its exact flat shading (never invent knit/fabric texture), extending smoothly outward where an open outer jacket/hoodie covered its sides and shoulders. For off-shoulder, halter-neck, or sleeveless outfits, ALWAYS keep the exposed bare upper chest, collarbone, and bare shoulder skin belonging to the torso between the neck and sleeves (including any small prop sitting on the shoulder) so the shoulders never disappear. Leave the open bare-neck area above the front neckline plain flat pure magenta (do NOT fill the neck opening behind the neck with grey/shadow fabric). Erase any open outer jacket/hoodie panels and hood, sleeves/arms, hands, head/neck skin, and lower garment to flat pure magenta.\n3. Open outer garment, LEFT body panel, lapel, lower coattail, and left half of hood ONLY: keep ONLY the LEFT-side torso front panel/lapel, lower coattail, and left half of the hood/collar of an open jacket, hoodie, cardigan, or coat, preserving its EXACT shaded fabric tint (keep cool/blue-tinted shadows on white fabric — never brighten or whiten shaded fabric). Completely erase the entire outer LEFT sleeve/arm from the inner armhole/shoulder seam outward (including loose/wide kimono, haori, or off-shoulder sleeves, cuffs, wrist beads/tassels, and hands), the inner shirt/sweater, right-side panel, head/neck, and lower garment to flat pure magenta. If the character wears no open outer garment, paint this entire cell plain flat pure magenta. Any brooch, mask, badge, armband, bow, ribbon, or tassel physically strapped onto or hanging from the upper/outer sleeve belongs to the arm layer — completely erase it from this body panel. Keep any tassel, charm, ribbon, or buckle hanging from the coat's own front lapel, hem, or lower coattail.\n4. Open outer garment, RIGHT body panel, lapel, lower coattail, and right half of hood ONLY: keep ONLY the RIGHT-side torso front panel/lapel, lower coattail, and right half of the hood/collar of an open jacket, hoodie, cardigan, or coat, preserving its EXACT shaded fabric tint (keep cool/blue-tinted shadows on white fabric — never brighten or whiten shaded fabric). Completely erase the entire outer RIGHT sleeve/arm from the inner armhole/shoulder seam outward (including loose/wide kimono, haori, or off-shoulder sleeves, cuffs, wrist beads/tassels, and hands), the inner shirt/sweater, left-side panel, head/neck, and lower garment to flat pure magenta. If the character wears no open outer garment, paint this entire cell plain flat pure magenta. Any brooch, mask, badge, armband, bow, ribbon, or tassel physically strapped onto or hanging from the upper/outer sleeve belongs to the arm layer — completely erase it from this body panel. Keep any tassel, charm, ribbon, or buckle hanging from the coat's own front lapel, hem, or lower coattail.\nSquare 1:1.\nCells 3 and 4 frame the FULL lower coat/coattails down to the bottom edge of reference image 1; keep them 100% pixel-locked to cells 3 and 4 of reference image 1 at exact 1:1 scale and full length — NEVER shorten, shrink, or lift the bottom dark-blue triangular coat tails with peach buckles. Cell 3 (jacket_l): keep the ENTIRE left front lapel/panel, the white-bunny hanging tassel with peach diamonds attached to the left coat hem, AND the full left dark-blue lower coat tail with its peach buckle all the way down to its pointed bottom tip; completely erase the outer left kimono sleeve/arm, wrist beads/tassels, upper-sleeve bunny mask, inner white top, skirt, and legs. Cell 4 (jacket_r): keep the ENTIRE right front lapel/panel AND the full right dark-blue lower coat tail with its peach buckle all the way down to its pointed bottom tip; completely erase the outer right kimono sleeve/arm, wrist beads/tassels, inner white top, skirt, and legs. In the previous attempt cell 4 (jacket_r, scale/content mismatch vs input 1:1 match 0.16) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1.",
+      "prompt": "Part-separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding hairless character upper-body crop four times on flat pure magenta (#FF00FF) (pairs such as cells 1-2 and cells 3-4 may frame different regions of the character; stay strictly pixel-locked to each cell's own crop in reference image 1).\nReference image 2 and Reference image 3 show the full character (with hair and hairless) as ground truth for every shape, seam, color, and line weight.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom out, shrink, enlarge, rotate, or redraw a miniature version of the part.\nIn each cell, keep ONLY the single named part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero texture, zero leftover skin, zero neighboring clothes or ink lines.\nNatural boundaries: follow the drawing's exact natural contours (complete anime hair strands to their pointed tips, exact garment seams, exact cuffs) — NEVER slice straight vertically or horizontally across a hair strand or fold.\nComplete occluded overlap: where another part covered the named part, continue the named part smoothly underneath with matching line weight and flat shading so no gap opens in motion — without drawing a false border line across the hidden edge (e.g., never draw a chin outline across the top of a neck).\nPreserve exact local shading tint: cool/blue-tinted shadow on a white jacket stays blue-tinted (never whiten shaded fabric); never invent knit/fabric texture or extra folds.\nCrisp edges against pure magenta: zero glow, zero halo, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named part does not exist on this character, leave that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. Bare neck ONLY: keep ONLY the bare neck skin and its exact original lightness/shadow gradient from behind the chin down below the collar (chin shadow fades naturally into lighter skin downward — NEVER darken the whole neck uniformly). Extend plain neck skin smoothly upward behind the chin with NO chin or jawline outline drawn across the top, and slightly downward under the collar. Erase the head, face, ears, collar, clothes, and arms to flat pure magenta.\n2. Inner top ONLY (or whole top if no open outer garment): keep the inner shirt, front collar flaps, sweater, or blouse on the trunk in its exact flat shading (never invent knit/fabric texture), extending smoothly outward where an open outer jacket/hoodie covered its sides and shoulders. For off-shoulder, halter-neck, or sleeveless outfits, ALWAYS keep the exposed bare upper chest, collarbone, and bare shoulder skin belonging to the torso between the neck and sleeves (including any small prop sitting on the shoulder) so the shoulders never disappear. Leave the open bare-neck area above the front neckline plain flat pure magenta (do NOT fill the neck opening behind the neck with grey/shadow fabric). Erase any open outer jacket/hoodie panels and hood, sleeves/arms, hands, head/neck skin, and lower garment to flat pure magenta.\n3. Open outer garment, LEFT body panel, lapel, lower coattail, and left half of hood ONLY: keep ONLY the LEFT-side torso front panel/lapel, lower coattail, and left half of the hood/collar of an open jacket, hoodie, cardigan, or coat, preserving its EXACT shaded fabric tint (keep cool/blue-tinted shadows on white fabric — never brighten or whiten shaded fabric). Completely erase the entire outer LEFT sleeve/arm from the inner armhole/shoulder seam outward (including loose/wide kimono, haori, or off-shoulder sleeves, cuffs, wrist beads/tassels, and hands), the inner shirt/sweater, right-side panel, head/neck, and lower garment to flat pure magenta. If the character wears no open outer garment, paint this entire cell plain flat pure magenta. Any brooch, mask, badge, armband, bow, ribbon, or tassel physically strapped onto or hanging from the upper/outer sleeve belongs to the arm layer — completely erase it from this body panel. Keep any tassel, charm, ribbon, or buckle hanging from the coat's own front lapel, hem, or lower coattail.\n4. Open outer garment, RIGHT body panel, lapel, lower coattail, and right half of hood ONLY: keep ONLY the RIGHT-side torso front panel/lapel, lower coattail, and right half of the hood/collar of an open jacket, hoodie, cardigan, or coat, preserving its EXACT shaded fabric tint (keep cool/blue-tinted shadows on white fabric — never brighten or whiten shaded fabric). Completely erase the entire outer RIGHT sleeve/arm from the inner armhole/shoulder seam outward (including loose/wide kimono, haori, or off-shoulder sleeves, cuffs, wrist beads/tassels, and hands), the inner shirt/sweater, left-side panel, head/neck, and lower garment to flat pure magenta. If the character wears no open outer garment, paint this entire cell plain flat pure magenta. Any brooch, mask, badge, armband, bow, ribbon, or tassel physically strapped onto or hanging from the upper/outer sleeve belongs to the arm layer — completely erase it from this body panel. Keep any tassel, charm, ribbon, or buckle hanging from the coat's own front lapel, hem, or lower coattail.\nSquare 1:1.\nCell 4 (jacket_r) MUST match cell 4 of reference image 1 at exact 1:1 scale and exact pixel position — DO NOT enlarge, shift left, or stretch upward toward the top edge! Leave the exact top ~22% of cell 4 plain flat magenta (the right off-shoulder lapel top starts around y=22%, NOT near the top). Keep ONLY what is actually drawn on the right coat panel in cell 4 of reference image 1: the right off-shoulder pale pink/white/blue folded collar lapel, the narrow inner coat front panel peeking between the skirt and the right sleeve, and the full dark-blue triangular lower coat tail with its leaf motif and peach buckle ending at the exact bottom position (around y=91%) of reference image 1. Completely erase the outer right kimono sleeve/arm, beads/tassels on the sleeve, inner white shirt, skirt, and legs to flat magenta. In the previous attempt cell 4 (jacket_r, scale/content mismatch vs input 1:1 match 0.15) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1.",
       "backend": "codex",
       "model": "gpt-6.1-sol",
-      "seconds": 115,
+      "seconds": 117,
       "ok": true,
       "size": [
         1254,
         1254
       ],
       "raw": ".png",
-      "retry_of": "In the previous attempt cell 4 (jacket_r, scale/content mismatch vs input 1:1 match 0.16) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1.",
-      "check": "In the previous attempt cell 4 (jacket_r, scale/content mismatch vs input 1:1 match 0.18) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1."
+      "retry_of": "In the previous attempt cell 4 (jacket_r, scale/content mismatch vs input 1:1 match 0.15) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1.",
+      "merged_cells": [
+        0,
+        1,
+        2
+      ],
+      "check": "ok"
     },
     "part4": {
       "prompt": "Part-separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding hairless character body crop four times on flat pure magenta (#FF00FF) (pairs such as cells 1-2 and cells 3-4 may frame different regions of the character; stay strictly pixel-locked to each cell's own crop in reference image 1).\nReference image 2 and Reference image 3 show the full character (with hair and hairless) as ground truth for every shape, seam, color, and line weight.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom out, shrink, enlarge, rotate, or redraw a miniature version of the part.\nIn each cell, keep ONLY the single named part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero texture, zero leftover skin, zero neighboring clothes or ink lines.\nNatural boundaries: follow the drawing's exact natural contours (complete anime hair strands to their pointed tips, exact garment seams, exact cuffs) — NEVER slice straight vertically or horizontally across a hair strand or fold.\nComplete occluded overlap: where another part covered the named part, continue the named part smoothly underneath with matching line weight and flat shading so no gap opens in motion — without drawing a false border line across the hidden edge (e.g., never draw a chin outline across the top of a neck).\nPreserve exact local shading tint: cool/blue-tinted shadow on a white jacket stays blue-tinted (never whiten shaded fabric); never invent knit/fabric texture or extra folds.\nCrisp edges against pure magenta: zero glow, zero halo, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named part does not exist on this character, leave that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. BOTH arms / sleeves (LEFT and RIGHT) ONLY, strictly PIXEL-LOCKED to reference image 1: keep ONLY the exact left and right sleeves or bare arms from the shoulder down to the cuff/wrist or pocket opening, preserving every drawn fabric fold and ribbed cuff. At each shoulder top, draw a smooth gently rounded sleeve cap tucked slightly inward behind the jacket/torso shoulder seam (NEVER pinch into a razor-thin needle spike, and fill the inner armpit seam cleanly so no gap opens when the arm swings). STRICT POCKET/OCCLUDED SLEEVE RULE: if either arm/sleeve bends into a pocket, behind the hip, or behind the torso, end that sleeve CLEANLY right where it enters the pocket/body — STRICTLY ZERO hallucinated lower forearm, ZERO extra hanging sleeve below the pocket, and ZERO second cuff anywhere outside the drawn sleeve. Erase bare hands/fingers below cuffs, ALL front jacket/coat/haori panels and lapels (including decorative flowers or trim on the front torso belonging to jacket_l/jacket_r), hood, inner top, head/neck, and lower garment to flat pure magenta. Keep any ornament, brooch, mask, badge, armband, bow, ribbon, or tassel physically strapped onto or hanging from the sleeve/arm cleanly with the arm layer so it moves with the sleeve and is never sliced in half.\n2. BOTH bare hands and fingers (LEFT and RIGHT) ONLY, strictly PIXEL-LOCKED to reference image 1: keep every visible hand and finger in exact shape, pose, skin tone, and linework, and smoothly extend each bare wrist 10-15% upward inside its sleeve cuff (plain matching wrist skin, NO cuff outline drawn across the wrist) so zero gap or detachment appears when the arm or hand moves. Erase all sleeves, cuffs, pockets, clothes, and legs to flat pure magenta. If a hand is hidden inside a pocket or behind the body, leave that side plain flat pure magenta.\n3. Lower garment ONLY, strictly PIXEL-LOCKED to reference image 1 (NEVER lift upward, shrink, or crop shorter — if the skirt/trousers reach the bottom of reference image 1, keep them extending all the way down to that EXACT same bottom edge): keep ONLY the skirt, shorts, or trousers from the waist down to its hem, extending the waistband smoothly slightly upward under the top's hem (do NOT include white shirt/inner-top hems hanging over the waist). Erase the top, jacket, sleeves, hands, and bare legs/socks/shoes below the hem to flat pure magenta.\n4. ONLY the portion of BOTH legs (thighs, and socks/shoes ONLY if actually drawn in reference image 1) visible below the lower garment's hem, strictly PIXEL-LOCKED to reference image 1 at 1:1 scale: extend the upper thighs smoothly 15% upward underneath the lower garment hem so zero horizontal gap opens between the hem and legs, and if the character is cropped at the thighs or knees, end cleanly at the exact bottom edge of reference image 1 — NEVER invent hidden knees, calves, socks, or shoes and NEVER enlarge or shift legs upward into the torso. Erase the lower garment, top, arms, and hands to flat pure magenta. If the character is cropped above the legs (no legs visible below the pants/skirt), paint this entire cell plain flat pure magenta.\nSquare 1:1.\nCells 3 and 4 use a TIGHT lower-body framing in reference image 1; keep them 100% pixel-locked to cells 3 and 4 of reference image 1 at exact 1:1 scale and position. Cell 3 (lower): ONLY the dark pleated skirt, waistband belt, bow/bunny waist charm, and hanging white tassel — completely ERASE the outer dark-blue coat tails with peach buckles/leaf motifs on the far left and right (those belong to jacket_l/jacket_r). Cell 4 (leg): ONLY the visible bare/bandaged/gartered upper thighs from just under the skirt hem down to the EXACT bottom edge of reference image 1 — zero upward lift, zero zooming, zero invented knees, calves, socks, or shoes. In the previous attempt cell 3 (lower, scale/content mismatch vs input 1:1 match 0.17); cell 4 (leg, scale/content mismatch vs input 1:1 match 0.17) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1.",
@@ -716,7 +721,7 @@
         "check": "ok"
       },
       "part3": {
-        "seconds": 107,
+        "seconds": 117,
         "size": [
           1254,
           1254
@@ -1512,14 +1517,14 @@
           -3.896
         ],
         "jacket_l": [
-          1.0,
-          0.0,
-          0.0
+          0.7416,
+          59.656,
+          313.573
         ],
         "jacket_r": [
-          0.97,
-          78.085,
-          105.819
+          0.7416,
+          303.936,
+          340.118
         ],
         "lower": [
           0.5995,
@@ -1586,19 +1591,19 @@
         "hair_inner": {
           "sheet": "part2",
           "idx": 1,
-          "px": 252371,
+          "px": 221915,
           "ratio": 1.331
         },
         "hair_back_l": {
           "sheet": "part2",
           "idx": 4,
-          "px": 15079,
+          "px": 10076,
           "ratio": 1.331
         },
         "hair_back_r": {
           "sheet": "part2",
           "idx": 4,
-          "px": 55804,
+          "px": 53913,
           "ratio": 1.331
         },
         "neck": {
@@ -1616,7 +1621,7 @@
         "leg_r": {
           "sheet": "part4",
           "idx": 4,
-          "px": 57406,
+          "px": 57415,
           "ratio": 1.157
         },
         "lower": {
@@ -1628,20 +1633,20 @@
         "inner": {
           "sheet": "part3",
           "idx": 2,
-          "px": 240355,
+          "px": 240214,
           "ratio": 1.006
         },
         "jacket_l": {
           "sheet": "part3",
           "idx": 3,
-          "px": 155252,
-          "ratio": 1.006
+          "px": 165505,
+          "ratio": 0.856
         },
         "jacket_r": {
           "sheet": "part3",
           "idx": 4,
-          "px": 126614,
-          "ratio": 1.006
+          "px": 128762,
+          "ratio": 0.856
         },
         "hand_l": {
           "sheet": "part4",
@@ -1682,13 +1687,13 @@
         "hair_side_l": {
           "sheet": "part2",
           "idx": 2,
-          "px": 70167,
+          "px": 69164,
           "ratio": 1.331
         },
         "hair_side_r": {
           "sheet": "part2",
           "idx": 3,
-          "px": 73730,
+          "px": 73185,
           "ratio": 1.331
         },
         "bang_l": {
@@ -1725,6 +1730,11 @@
       "pin": 4131,
       "by": "parts_grid"
     },
+    "iris_tone": [
+      -20.8,
+      -3.0,
+      11.8
+    ],
     "shade": 1.004,
     "parts": [
       {
@@ -1747,14 +1757,21 @@
         "sway": "bend"
       },
       {
+        "id": "lower_back",
+        "ko": "하의 뒷면",
+        "group": "몸",
+        "sides": [],
+        "pieces": 1,
+        "sway": ""
+      },
+      {
         "id": "jacket_back",
         "ko": "겉옷 뒤",
         "group": "몸",
         "sides": [
-          "L",
-          "R"
+          "L"
         ],
-        "pieces": 2,
+        "pieces": 1,
         "sway": ""
       },
       {
@@ -2024,8 +2041,7 @@
       "holes_filled": {
         "hair_back_r": 1,
         "inner": 1,
-        "hair_top": 195,
-        "hair_side_l": 139
+        "hair_top": 195
       },
       "back_hair_filled": 0,
       "neck_extend": {
@@ -2040,23 +2056,21 @@
       "outer_back_splits": {
         "jacket_l": {
           "back_layer": "jacket_back_l",
-          "px": 21057,
-          "share": 0.1342
-        },
-        "jacket_r": {
-          "back_layer": "jacket_back_r",
-          "px": 1560,
-          "share": 0.0122
+          "px": 4931,
+          "share": 0.0295
         }
       },
       "overlap_trimmed": {
-        "hand_l_clean": 533,
-        "hand_r_clean": 1206,
-        "arm_r_shoulder_under_jacket_r": 498,
-        "arm_l_over_inner": 384
+        "lower_behind_arm": 224,
+        "hand_l_clean": 892,
+        "hand_r_clean": 1563,
+        "arm_l_shoulder_under_jacket_l": 94,
+        "jacket_l_under_arm": 44342,
+        "jacket_r_under_arm": 34137,
+        "arm_l_over_inner": 385
       },
       "upper_hem_claimed": {
-        "inner": 5215
+        "inner": 6690
       },
       "bottom_extended": {
         "leg_l": 8710,
@@ -2065,6 +2079,10 @@
       "leg_tucked": {
         "leg_l": 74,
         "leg_r": 86
+      },
+      "lower_back_recovered": {
+        "px": 9923,
+        "ext_px": 14155
       },
       "hand_tucked": {},
       "neck_shadow": {
@@ -2082,14 +2100,14 @@
       },
       "body_order": [
         {
+          "name": "lower_back",
+          "part": "lower_back",
+          "order": 19.3
+        },
+        {
           "name": "jacket_back_l",
           "part": "jacket_back_l",
           "order": 19.4
-        },
-        {
-          "name": "jacket_back_r",
-          "part": "jacket_back_r",
-          "order": 19.6
         },
         {
           "name": "inner_back",
@@ -2159,37 +2177,40 @@
     },
     "rest_fit": {
       "used": true,
-      "pixels": 1164846,
-      "share": 0.8426,
+      "pixels": 1245681,
+      "share": 0.9011,
       "layers": {
-        "hair_inner": 2087,
-        "hair_back_l": 365,
-        "hair_back_r": 21795,
-        "leg_l": 76923,
-        "leg_r": 74777,
-        "lower": 161079,
-        "inner": 176588,
-        "jacket_l": 39682,
-        "jacket_r": 52570,
-        "hand_l": 9433,
-        "hand_r": 9870,
-        "arm_l": 221680,
-        "arm_r": 187295,
-        "hairpin_low": 12308,
-        "hair_side_l": 2814,
-        "hair_side_r": 4863,
-        "hair_top": 14712,
+        "hair_inner": 1850,
+        "hair_back_l": 366,
+        "hair_back_r": 22648,
+        "lower_back": 9952,
+        "leg_l": 66940,
+        "leg_r": 69504,
+        "lower": 162355,
+        "inner": 194911,
+        "jacket_l": 72204,
+        "jacket_r": 75220,
+        "hand_l": 13709,
+        "hand_r": 14723,
+        "arm_l": 221038,
+        "arm_r": 185103,
+        "hairpin_low": 12309,
+        "hair_side_l": 2665,
+        "hair_side_r": 4932,
+        "hair_top": 14732,
         "bang_l": 35621,
         "bang_r": 33172,
-        "bang_c": 20954,
-        "hairpin": 6258
+        "bang_c": 20964,
+        "hairpin": 6258,
+        "irisL:calm": 2252,
+        "irisR:calm": 2253
       }
     },
     "rest": {
-      "psnr": 15.19,
+      "psnr": 20.35,
       "dE_median": 0.0,
-      "dE_p95": 120.17,
-      "face_dE_median": 2.45,
+      "dE_p95": 41.19,
+      "face_dE_median": 2.0,
       "hair_face": {
         "px": 0,
         "share": 0.0,
@@ -2197,22 +2218,52 @@
       },
       "j_r": 4,
       "j_median": 0.0,
-      "j_p95": 97.09,
+      "j_p95": 12.53,
       "j_face_median": 1.41,
       "spill": 0.0,
       "j_floor_p95": 1.41
     },
     "export": {
       "layers": 265,
-      "vertices": 12468,
-      "triangles": 17268,
+      "vertices": 12331,
+      "triangles": 16902,
       "atlas": [
-        4083,
-        2205
+        4090,
+        2085
       ],
-      "atlas_kb": 4215,
-      "viewer_kb": 6648,
-      "editor_kb": 6846
+      "atlas_kb": 3924,
+      "viewer_kb": 6255,
+      "editor_kb": 6456
+    },
+    "cubism": {
+      "zip_path": "out/bunny-flat-girl_cubism.zip",
+      "slug": "bunny-flat-girl",
+      "size_kb": 5630,
+      "moc3_kb": 590,
+      "tex_size": 4096,
+      "parts": 5,
+      "deformers": 3,
+      "drawables": 265,
+      "parameters": 30,
+      "masks": 64,
+      "expressions": 10,
+      "files": [
+        "bunny-flat-girl/bunny-flat-girl.moc3",
+        "bunny-flat-girl/bunny-flat-girl.model3.json",
+        "bunny-flat-girl/bunny-flat-girl.4096/texture_00.png",
+        "bunny-flat-girl/bunny-flat-girl.physics3.json",
+        "bunny-flat-girl/bunny-flat-girl.cdi3.json",
+        "bunny-flat-girl/expressions/calm.exp3.json",
+        "bunny-flat-girl/expressions/smile.exp3.json",
+        "bunny-flat-girl/expressions/laugh.exp3.json",
+        "bunny-flat-girl/expressions/wow.exp3.json",
+        "bunny-flat-girl/expressions/love.exp3.json",
+        "bunny-flat-girl/expressions/wink.exp3.json",
+        "bunny-flat-girl/expressions/proud.exp3.json",
+        "bunny-flat-girl/expressions/shy.exp3.json",
+        "bunny-flat-girl/expressions/pout.exp3.json",
+        "bunny-flat-girl/expressions/sad.exp3.json"
+      ]
     }
   },
   "part_cell_crops": {
