@@ -1,6 +1,6 @@
 {
   "name": "bunny-flat-girl",
-  "source": "ref/flat_standing.png",
+  "source": "/Users/jakesmacair/프로젝트 파일/Oeuvre_Studio/라투디/작품_bunny-flat-girl/ref/flat_standing.png",
   "size": [
     941,
     1672
@@ -1591,19 +1591,13 @@
         "hair_inner": {
           "sheet": "part2",
           "idx": 1,
-          "px": 221915,
-          "ratio": 1.331
-        },
-        "hair_back_l": {
-          "sheet": "part2",
-          "idx": 4,
-          "px": 10076,
+          "px": 213871,
           "ratio": 1.331
         },
         "hair_back_r": {
           "sheet": "part2",
           "idx": 4,
-          "px": 53913,
+          "px": 53910,
           "ratio": 1.331
         },
         "neck": {
@@ -1687,13 +1681,13 @@
         "hair_side_l": {
           "sheet": "part2",
           "idx": 2,
-          "px": 69164,
+          "px": 67759,
           "ratio": 1.331
         },
         "hair_side_r": {
           "sheet": "part2",
           "idx": 3,
-          "px": 73185,
+          "px": 72552,
           "ratio": 1.331
         },
         "bang_l": {
@@ -1750,10 +1744,9 @@
         "ko": "뒷머리",
         "group": "머리카락",
         "sides": [
-          "L",
           "R"
         ],
-        "pieces": 2,
+        "pieces": 1,
         "sway": "bend"
       },
       {
@@ -2177,26 +2170,25 @@
     },
     "rest_fit": {
       "used": true,
-      "pixels": 1245681,
-      "share": 0.9011,
+      "pixels": 1245590,
+      "share": 0.901,
       "layers": {
-        "hair_inner": 1850,
-        "hair_back_l": 366,
-        "hair_back_r": 22648,
+        "hair_inner": 3092,
+        "hair_back_r": 23214,
         "lower_back": 9952,
         "leg_l": 66940,
         "leg_r": 69504,
-        "lower": 162355,
-        "inner": 194911,
-        "jacket_l": 72204,
-        "jacket_r": 75220,
+        "lower": 162356,
+        "inner": 197374,
+        "jacket_l": 72219,
+        "jacket_r": 75412,
         "hand_l": 13709,
         "hand_r": 14723,
-        "arm_l": 221038,
-        "arm_r": 185103,
-        "hairpin_low": 12309,
-        "hair_side_l": 2665,
-        "hair_side_r": 4932,
+        "arm_l": 221040,
+        "arm_r": 185104,
+        "hairpin_low": 12979,
+        "hair_side_l": 879,
+        "hair_side_r": 1841,
         "hair_top": 14732,
         "bang_l": 35621,
         "bang_r": 33172,
@@ -2207,7 +2199,7 @@
       }
     },
     "rest": {
-      "psnr": 20.35,
+      "psnr": 20.24,
       "dE_median": 0.0,
       "dE_p95": 41.19,
       "face_dE_median": 2.0,
@@ -2218,32 +2210,32 @@
       },
       "j_r": 4,
       "j_median": 0.0,
-      "j_p95": 12.53,
+      "j_p95": 12.45,
       "j_face_median": 1.41,
       "spill": 0.0,
       "j_floor_p95": 1.41
     },
     "export": {
-      "layers": 265,
-      "vertices": 12331,
-      "triangles": 16902,
+      "layers": 264,
+      "vertices": 12113,
+      "triangles": 16606,
       "atlas": [
-        4090,
-        2085
+        4078,
+        2077
       ],
-      "atlas_kb": 3924,
-      "viewer_kb": 6255,
-      "editor_kb": 6456
+      "atlas_kb": 3799,
+      "viewer_kb": 6078,
+      "editor_kb": 6279
     },
     "cubism": {
       "zip_path": "out/bunny-flat-girl_cubism.zip",
       "slug": "bunny-flat-girl",
-      "size_kb": 5630,
-      "moc3_kb": 590,
+      "size_kb": 5455,
+      "moc3_kb": 582,
       "tex_size": 4096,
       "parts": 5,
       "deformers": 3,
-      "drawables": 265,
+      "drawables": 264,
       "parameters": 30,
       "masks": 64,
       "expressions": 10,
