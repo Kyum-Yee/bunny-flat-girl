@@ -1,0 +1,2264 @@
+{
+  "name": "bunny-flat-girl",
+  "source": "ref/flat_standing.png",
+  "size": [
+    941,
+    1672
+  ],
+  "scale": 1.2249,
+  "key": "magenta",
+  "desc": "",
+  "backend": "codex",
+  "model": "gpt-6.1-sol",
+  "sheets": {
+    "cutout": {
+      "prompt": "Cutout edit of reference image 1 for 2D rigging.\nPaint everything outside the character with one flat solid pure magenta, exactly #FF00FF: the entire background, sky, props, scenery, ground, and the character's cast shadow on the ground. The pure magenta field must be strictly uniform: zero gradient, zero texture, zero shadow, zero vignette, zero leftover scenery fragments.\nThe character stays pixel-locked to reference image 1: exact same position, size, pose, proportions, and framing on the exact same canvas; every line weight, ink color, flat color, cel shading, hair contour, thin flyaway hair strand, facial feature, clothing fold, hand, and shoe stays identical.\nEdges against pure magenta are razor-crisp and clean: zero glow, zero halo, zero added outer outline, zero blur, zero pure magenta tint spilling onto the character, zero semi-transparent haze.\nOne character only, no text, no watermark. Portrait 0.563:1, 941x1672.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 65,
+      "ok": true,
+      "size": [
+        941,
+        1672
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "plate": {
+      "prompt": "Clean background plate from reference image 1.\nRemove the character completely and reconstruct the hidden background behind them, continuing every structure straight through the gap: sky gradient and light direction, horizon, water, distant terrain, railings and posts, walls, floor tiles and seams, foliage.\nLeave zero residual character silhouette, halo, outline ghosting, or smeared smudges where the character stood. Keep the character's ground cast shadow only if reference image 1 clearly has one.\nEverything outside the character's former silhouette stays pixel-identical: exact same camera, framing, colors, lighting, and line weight.\nNo people, no added objects, no text. Distant shapes keep crisp outlines; depth reads strictly through contrast fade, never through blur or bokeh.\nPortrait 0.563:1, 941x1672.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 94,
+      "ok": true,
+      "size": [
+        941,
+        1672
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "bald": {
+      "prompt": "Hairless cutout edit of reference image 1, a production layer for 2D rigging.\n1. Remove ALL of the character's hair and every hair accessory completely: bangs, side locks, crown hair, hair lying over the shoulders and chest, hair hanging behind the back, twin tails, ponytails, and flyaway strands.\n2. Complete the character's own bald head underneath: a smooth skin-colored cranium that sits strictly INSIDE where the hair silhouette was (hair has volume, so the bare scalp must be smaller than the hairstyle, never bloated), with the exact jawline, chin, and ears as drawn, completing only the occluded portions in matching line weight and flat skin shading.\n3. Do NOT redraw the visible face: the eyes keep their exact size, shape, iris color, lash weight, position, and inter-eye distance; visible parts of the eyebrows, nose, and mouth stay untouched. Complete only what the bangs hid (forehead skin, hidden upper brow/eyelid) seamlessly matching the visible style.\n4. Wherever hair covered the neck, collar, hood, shoulders, chest, or clothes, paint what lies underneath cleanly, continuing existing folds, seams, collar lines, and drawstrings.\n5. Pixel-lock the rest of the body: every exposed clothing outline, collar edge, sleeve, shoulder contour, hand, and leg outside the removed hair must stay at the exact pixel coordinates of reference image 1 with zero 1-3 px contour drift (shifted clothing outlines corrupt hair segmentation).\n6. Paint everything outside the hairless character with one flat solid pure magenta, exactly #FF00FF, strictly uniform: zero gradient, zero shadow, zero scenery. Sky, trees, blossoms, buildings, street, ground, and passers-by must all be flat pure magenta. Where removed hair hung over scenery only (twin tails, long back locks, flyaway strands), fill strictly with flat pure magenta: never paint scenery back in.\nNo restyling: exact same line weight and cel coloring as reference image 1; zero thicker outlines, zero added folds, zero extra shading, zero blur. Edges against pure magenta are crisp: zero glow, zero added outer border, zero pure magenta fringe.\nOne character only, no text. Portrait 0.563:1, 941x1672.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 73,
+      "ok": true,
+      "size": [
+        941,
+        1671
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "expr1": {
+      "prompt": "Expression sheet for 2D character rigging, edited strictly in place. Reference image 1 is the sheet to edit: a 2x2 grid holding the exact same bald head of one character four times on flat pure magenta. Reference image 2 is the same character with hair: the ground truth for facial proportions, eye/mouth design, colors, and art style.\n\nReturn the exact same sheet at the exact same layout and size. Every head stays pixel-locked to its exact position in reference image 1: identical placement in its cell, identical scale, identical head tilt, identical skull silhouette, ears, jawline, chin, and neck. Only the inner face of each head changes according to its cell instruction; every cell marked \"unchanged\" returns 100% pixel-identical to reference image 1 (anchor cell).\nStrict facial proportions: every cell keeps this character's exact face from reference image 2 — identical inter-eye distance, identical eye width, identical iris color and catchlight style, identical nose/mouth placement, identical age and line weight. Never widen or narrow the eye spacing, never shift the eyes vertically unless the cell specifies squinting, never thicken outlines, and never apply heavier rendering or blur. Lines are crisp at full output resolution even where the reference is soft.\nClean feature separation for rigging: keep eyebrows clearly separated from the upper eyelash lines and never cast dark brow shadows into the upper eyelid/iris area (brow shadows touching the eye corrupt iris tracking). Keep blush and cheek hatching light and soft enough that eye outlines remain clean and unbroken.\n\nActing: expression cells are expressive key-animation frames caught mid-emotion, never a stiff neutral mask with parts pasted on. Each emotion cell is written in one sentence as \"(physical movement of facial parts) just like (emotion being expressed)\": render EVERY named physical displacement of lids, irises, highlights, brows, cheeks, nose, and mouth faithfully so the face unmistakably conveys that emotion. All motion stays strictly inside the locked head outline, ears, jaw, and chin.\nEvery head stays completely bald: zero hair, zero bangs, zero hat, zero accessories. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere: between cells there is only uninterrupted flat pure magenta (#FF00FF). Nothing floats outside the heads (zero hearts, sweat drops, sparkles, or symbols in the air).\n\nCells, left to right, top to bottom:\n1. Calm, unchanged: this head exactly as given in reference image 1.\n2. Lifted cheeks pushing the lower eyelids into soft crescents over visible irises, gently raised brows, faint pink cheek flush, and a wide upturned closed mouth with tiny corner dimples just like a warm genuine smile.\n3. Both eyes squeezed completely shut into tight upward arcs with bunched cheeks, brows flung high and outward, rosy cheeks, and a wide lopsided open mouth showing upper teeth and tongue just like bursting uncontrollable laughter.\n4. Eyes popped wide and round with glossy irises packed with star-shaped highlights, brows shot high, rosy cheeks, and a rounded open mouth with upturned corners just like pure delighted amazement.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 85,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "expr2": {
+      "prompt": "Expression sheet for 2D character rigging, edited strictly in place. Reference image 1 is the sheet to edit: a 2x2 grid holding the exact same bald head of one character four times on flat pure magenta. Reference image 2 is the same character with hair: the ground truth for facial proportions, eye/mouth design, colors, and art style.\n\nReturn the exact same sheet at the exact same layout and size. Every head stays pixel-locked to its exact position in reference image 1: identical placement in its cell, identical scale, identical head tilt, identical skull silhouette, ears, jawline, chin, and neck. Only the inner face of each head changes according to its cell instruction; every cell marked \"unchanged\" returns 100% pixel-identical to reference image 1 (anchor cell).\nStrict facial proportions: every cell keeps this character's exact face from reference image 2 — identical inter-eye distance, identical eye width, identical iris color and catchlight style, identical nose/mouth placement, identical age and line weight. Never widen or narrow the eye spacing, never shift the eyes vertically unless the cell specifies squinting, never thicken outlines, and never apply heavier rendering or blur. Lines are crisp at full output resolution even where the reference is soft.\nClean feature separation for rigging: keep eyebrows clearly separated from the upper eyelash lines and never cast dark brow shadows into the upper eyelid/iris area (brow shadows touching the eye corrupt iris tracking). Keep blush and cheek hatching light and soft enough that eye outlines remain clean and unbroken.\n\nActing: expression cells are expressive key-animation frames caught mid-emotion, never a stiff neutral mask with parts pasted on. Each emotion cell is written in one sentence as \"(physical movement of facial parts) just like (emotion being expressed)\": render EVERY named physical displacement of lids, irises, highlights, brows, cheeks, nose, and mouth faithfully so the face unmistakably conveys that emotion. All motion stays strictly inside the locked head outline, ears, jaw, and chin.\nEvery head stays completely bald: zero hair, zero bangs, zero hat, zero accessories. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere: between cells there is only uninterrupted flat pure magenta (#FF00FF). Nothing floats outside the heads (zero hearts, sweat drops, sparkles, or symbols in the air).\n\nCells, left to right, top to bottom:\n1. Calm, unchanged: this head exactly as given in reference image 1.\n2. Dreamy half-lowered upper lids over melting upward-drifting irises with oversized soft highlights, inner brows slanted upward, vivid pink blush across cheeks and nose bridge, and a small parted wobbling smile just like breathless smitten affection.\n3. One eye squeezed shut into an upward arc by its lifted cheek while the other eye stays wide and bright, asymmetric brows with one raised high and the other pressed low, and a cheeky open side-grin with teeth and a poking tongue tip just like playful teasing mischief.\n4. Half-lidded sidelong eyes glancing down, one brow cocked high while the other stays level, a light touch of cheek blush, and a closed mouth pulled far up into one cheek just like smug self-satisfied pride.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 82,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "expr3": {
+      "prompt": "Expression sheet for 2D character rigging, edited strictly in place. Reference image 1 is the sheet to edit: a 2x2 grid holding the exact same bald head of one character four times on flat pure magenta. Reference image 2 is the same character with hair: the ground truth for facial proportions, eye/mouth design, colors, and art style.\n\nReturn the exact same sheet at the exact same layout and size. Every head stays pixel-locked to its exact position in reference image 1: identical placement in its cell, identical scale, identical head tilt, identical skull silhouette, ears, jawline, chin, and neck. Only the inner face of each head changes according to its cell instruction; every cell marked \"unchanged\" returns 100% pixel-identical to reference image 1 (anchor cell).\nStrict facial proportions: every cell keeps this character's exact face from reference image 2 — identical inter-eye distance, identical eye width, identical iris color and catchlight style, identical nose/mouth placement, identical age and line weight. Never widen or narrow the eye spacing, never shift the eyes vertically unless the cell specifies squinting, never thicken outlines, and never apply heavier rendering or blur. Lines are crisp at full output resolution even where the reference is soft.\nClean feature separation for rigging: keep eyebrows clearly separated from the upper eyelash lines and never cast dark brow shadows into the upper eyelid/iris area (brow shadows touching the eye corrupt iris tracking). Keep blush and cheek hatching light and soft enough that eye outlines remain clean and unbroken.\n\nActing: expression cells are expressive key-animation frames caught mid-emotion, never a stiff neutral mask with parts pasted on. Each emotion cell is written in one sentence as \"(physical movement of facial parts) just like (emotion being expressed)\": render EVERY named physical displacement of lids, irises, highlights, brows, cheeks, nose, and mouth faithfully so the face unmistakably conveys that emotion. All motion stays strictly inside the locked head outline, ears, jaw, and chin.\nEvery head stays completely bald: zero hair, zero bangs, zero hat, zero accessories. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere: between cells there is only uninterrupted flat pure magenta (#FF00FF). Nothing floats outside the heads (zero hearts, sweat drops, sparkles, or symbols in the air).\n\nCells, left to right, top to bottom:\n1. Calm, unchanged: this head exactly as given in reference image 1.\n2. Eyes darting down to one side with raised lower lids, inner brows pinched and slanted up, soft pink blush with light hatch lines across cheeks and nose bridge, and a tiny wavy mouth pressed shut just like flustered bashful shyness.\n3. Brows pulled low and knotted toward the nose bridge, narrowed sideways-glaring eyes, puffed flushed cheeks inside the same jawline, and a tiny tight pushed-out mouth just like stubborn sulky pouting.\n4. Inner brows pushed steeply upward, wide glossy eyes with wobbling highlights and big tear beads welling along the lower lids, a hint of pink on the nose tip, and a clamped wavering downturned mouth just like fighting back imminent tears.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 87,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "expr4": {
+      "prompt": "Expression sheet for 2D character rigging, edited strictly in place. Reference image 1 is the sheet to edit: a 2x2 grid holding the exact same bald head of one character four times on flat pure magenta. Reference image 2 is the same character with hair: the ground truth for facial proportions, eye/mouth design, colors, and art style.\n\nReturn the exact same sheet at the exact same layout and size. Every head stays pixel-locked to its exact position in reference image 1: identical placement in its cell, identical scale, identical head tilt, identical skull silhouette, ears, jawline, chin, and neck. Only the inner face of each head changes according to its cell instruction; every cell marked \"unchanged\" returns 100% pixel-identical to reference image 1 (anchor cell).\nStrict facial proportions: every cell keeps this character's exact face from reference image 2 — identical inter-eye distance, identical eye width, identical iris color and catchlight style, identical nose/mouth placement, identical age and line weight. Never widen or narrow the eye spacing, never shift the eyes vertically unless the cell specifies squinting, never thicken outlines, and never apply heavier rendering or blur. Lines are crisp at full output resolution even where the reference is soft.\nClean feature separation for rigging: keep eyebrows clearly separated from the upper eyelash lines and never cast dark brow shadows into the upper eyelid/iris area (brow shadows touching the eye corrupt iris tracking). Keep blush and cheek hatching light and soft enough that eye outlines remain clean and unbroken.\n\nActing: expression cells are expressive key-animation frames caught mid-emotion, never a stiff neutral mask with parts pasted on. Each emotion cell is written in one sentence as \"(physical movement of facial parts) just like (emotion being expressed)\": render EVERY named physical displacement of lids, irises, highlights, brows, cheeks, nose, and mouth faithfully so the face unmistakably conveys that emotion. All motion stays strictly inside the locked head outline, ears, jaw, and chin.\nEvery head stays completely bald: zero hair, zero bangs, zero hat, zero accessories. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere: between cells there is only uninterrupted flat pure magenta (#FF00FF). Nothing floats outside the heads (zero hearts, sweat drops, sparkles, or symbols in the air).\n\nCells, left to right, top to bottom:\n1. Calm, unchanged: this head exactly as given in reference image 1.\n2. Technical frame, eyes closed: both eyes gently shut as single downward-curved lash lines, neutral brows, neutral closed mouth.\n3. Technical frame, eyes half closed: upper lids lowered halfway over the irises, neutral brows, neutral closed mouth.\n4. Technical frame, mouth \"A\": calm open eyes and brows, mouth open tall and wide showing the dark inside and the tongue.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 72,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "expr5": {
+      "prompt": "Expression sheet for 2D character rigging, edited strictly in place. Reference image 1 is the sheet to edit: a 2x2 grid holding the exact same bald head of one character four times on flat pure magenta. Reference image 2 is the same character with hair: the ground truth for facial proportions, eye/mouth design, colors, and art style.\n\nReturn the exact same sheet at the exact same layout and size. Every head stays pixel-locked to its exact position in reference image 1: identical placement in its cell, identical scale, identical head tilt, identical skull silhouette, ears, jawline, chin, and neck. Only the inner face of each head changes according to its cell instruction; every cell marked \"unchanged\" returns 100% pixel-identical to reference image 1 (anchor cell).\nStrict facial proportions: every cell keeps this character's exact face from reference image 2 — identical inter-eye distance, identical eye width, identical iris color and catchlight style, identical nose/mouth placement, identical age and line weight. Never widen or narrow the eye spacing, never shift the eyes vertically unless the cell specifies squinting, never thicken outlines, and never apply heavier rendering or blur. Lines are crisp at full output resolution even where the reference is soft.\nClean feature separation for rigging: keep eyebrows clearly separated from the upper eyelash lines and never cast dark brow shadows into the upper eyelid/iris area (brow shadows touching the eye corrupt iris tracking). Keep blush and cheek hatching light and soft enough that eye outlines remain clean and unbroken.\n\nActing: expression cells are expressive key-animation frames caught mid-emotion, never a stiff neutral mask with parts pasted on. Each emotion cell is written in one sentence as \"(physical movement of facial parts) just like (emotion being expressed)\": render EVERY named physical displacement of lids, irises, highlights, brows, cheeks, nose, and mouth faithfully so the face unmistakably conveys that emotion. All motion stays strictly inside the locked head outline, ears, jaw, and chin.\nEvery head stays completely bald: zero hair, zero bangs, zero hat, zero accessories. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere: between cells there is only uninterrupted flat pure magenta (#FF00FF). Nothing floats outside the heads (zero hearts, sweat drops, sparkles, or symbols in the air).\n\nCells, left to right, top to bottom:\n1. Calm, unchanged: this head exactly as given in reference image 1.\n2. Technical frame, mouth \"I\": calm open eyes and brows, mouth stretched wide and thin showing a row of teeth.\n3. Technical frame, mouth \"U\": calm open eyes and brows, mouth pushed forward into a tiny round pucker.\n4. Technical frame, mouth \"O\": calm open eyes and brows, mouth open in a medium round \"o\".\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 78,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "part1": {
+      "prompt": "Part-separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding the EXACT SAME character head-and-bangs crop (with hair) four times on flat pure magenta (#FF00FF).\nReference image 2 and Reference image 3 show the full character (with hair and hairless) as ground truth for every shape, seam, color, and line weight.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom out, shrink, enlarge, rotate, or redraw a miniature version of the part.\nIn each cell, keep ONLY the single named part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero texture, zero leftover skin, zero neighboring clothes or ink lines.\nNatural boundaries: follow the drawing's exact natural contours (complete anime hair strands to their pointed tips, exact garment seams, exact cuffs) — NEVER slice straight vertically or horizontally across a hair strand or fold.\nComplete occluded overlap: where another part covered the named part, continue the named part smoothly underneath with matching line weight and flat shading so no gap opens in motion — without drawing a false border line across the hidden edge (e.g., never draw a chin outline across the top of a neck).\nPreserve exact local shading tint: cool/blue-tinted shadow on a white jacket stays blue-tinted (never whiten shaded fabric); never invent knit/fabric texture or extra folds.\nCrisp edges against pure magenta: zero glow, zero halo, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named part does not exist on this character, leave that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. Top hair cap ONLY: keep the crown and upper scalp hair above the bangs and side locks, extending smoothly slightly under the roots of the bangs. Erase ALL bangs hanging over the forehead/eyes, side locks, back hair, hairpins/accessories, face, eyes, ears, neck, and clothes to flat pure magenta.\n2. Center bangs ONLY: keep the front bang strands hanging over the middle of the forehead between the eyes, following each strand's exact natural contour all the way to its pointed tips (roots extend smoothly upward into the hairline). NEVER cut straight vertically across a strand. Erase the crown cap, side bangs, side locks, back hair, hairpins, forehead skin, eyebrows, eyes, face, ears, and clothes to flat pure magenta.\n3. Side bangs (LEFT and RIGHT pair) ONLY: keep the side bang strands framing the left and right sides of the forehead beside the center bangs, following each strand's exact natural contour to their tips (roots extend smoothly upward into the hairline). Erase the center bangs, crown cap, long side locks below the cheeks, back hair, hairpins, skin, eyes, ears, and clothes to flat pure magenta.\n4. Hair accessories ONLY: keep ONLY ornaments attached to the hair (hairpins, star clips, ribbons, bows, barrettes) at their exact position. NEVER include ears, skin, eyes, hair strands, or clothes. If the character has no hair accessory, paint this entire cell plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 94,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "part2": {
+      "prompt": "Part-separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding character full-hair crop (with hair) four times on flat pure magenta (#FF00FF) (pairs such as cells 1-2 and cells 3-4 may frame different regions of the character; stay strictly pixel-locked to each cell's own crop in reference image 1).\nReference image 2 and Reference image 3 show the full character (with hair and hairless) as ground truth for every shape, seam, color, and line weight.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom out, shrink, enlarge, rotate, or redraw a miniature version of the part.\nIn each cell, keep ONLY the single named part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero texture, zero leftover skin, zero neighboring clothes or ink lines.\nNatural boundaries: follow the drawing's exact natural contours (complete anime hair strands to their pointed tips, exact garment seams, exact cuffs) — NEVER slice straight vertically or horizontally across a hair strand or fold.\nComplete occluded overlap: where another part covered the named part, continue the named part smoothly underneath with matching line weight and flat shading so no gap opens in motion — without drawing a false border line across the hidden edge (e.g., never draw a chin outline across the top of a neck).\nPreserve exact local shading tint: cool/blue-tinted shadow on a white jacket stays blue-tinted (never whiten shaded fabric); never invent knit/fabric texture or extra folds.\nCrisp edges against pure magenta: zero glow, zero halo, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named part does not exist on this character, leave that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. Complete back hair mass ONLY: keep all hair behind the head, ears, neck, hood, and shoulders as ONE continuous solid back-hair layer. Erase the entire face, head, ears, front hair, crown cap, bangs, side locks, hairpins, and the entire body/clothes to flat pure magenta; reconstruct and fill the hidden back hair smoothly behind where the head, neck, and shoulders were, using matching dark inner hair shading and strand flow.\n2. LEFT side hair locks ONLY: keep the side locks hanging down on the LEFT side of the image beside the cheek, neck, shoulder, and chest in front of the body, following exact natural strand contours to their tips (roots extend upward into top hair). Erase the face, ear, bangs, crown, back hair, right-side hair, and all clothes to flat pure magenta.\n3. RIGHT side hair locks ONLY: keep the side locks hanging down on the RIGHT side of the image beside the cheek, neck, shoulder, and chest in front of the body, following exact natural strand contours to their tips (roots extend upward into top hair). Erase the face, ear, bangs, crown, back hair, left-side hair, and all clothes to flat pure magenta.\n4. Lower back hair tails (LEFT and RIGHT) ONLY: keep the back hair locks hanging behind the neck, hood, shoulders, and torso below chin level on both the LEFT and RIGHT sides of the image (roots extend smoothly upward behind the shoulders/hood). Erase the head, face, front hair, bangs, side locks, and the entire body/clothes to flat pure magenta. If the character has short hair with no back hair below the chin, paint this entire cell plain flat pure magenta.\nSquare 1:1.\nSTRICT 1:1 pixel-locked match to reference image 1 in every cell: exact same strand length, silhouette, placement, and scale — NEVER elongate or enlarge hair locks past where they end in reference image 1. Preserve the exact bright icy sky-blue hair color and cyan-blue shading — NEVER desaturate hair to grey or white. Cell 1 (hair_inner): solid back hair behind head/neck/shoulders matching the exact back hair length in reference image 1. Cell 2 (hair_side_l): LEFT side hair locks hanging beside the cheek/neck ONLY (ending exactly where they end in reference image 1). Cell 3 (hair_side_r): RIGHT side hair locks hanging beside the cheek/neck ONLY (ending exactly where they end in reference image 1). Cell 4 (hair_back): lower back hair tail below chin level ONLY (matching the exact length and curve in reference image 1).",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 98,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "part3": {
+      "prompt": "Part-separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding hairless character upper-body crop four times on flat pure magenta (#FF00FF) (pairs such as cells 1-2 and cells 3-4 may frame different regions of the character; stay strictly pixel-locked to each cell's own crop in reference image 1).\nReference image 2 and Reference image 3 show the full character (with hair and hairless) as ground truth for every shape, seam, color, and line weight.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom out, shrink, enlarge, rotate, or redraw a miniature version of the part.\nIn each cell, keep ONLY the single named part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero texture, zero leftover skin, zero neighboring clothes or ink lines.\nNatural boundaries: follow the drawing's exact natural contours (complete anime hair strands to their pointed tips, exact garment seams, exact cuffs) — NEVER slice straight vertically or horizontally across a hair strand or fold.\nComplete occluded overlap: where another part covered the named part, continue the named part smoothly underneath with matching line weight and flat shading so no gap opens in motion — without drawing a false border line across the hidden edge (e.g., never draw a chin outline across the top of a neck).\nPreserve exact local shading tint: cool/blue-tinted shadow on a white jacket stays blue-tinted (never whiten shaded fabric); never invent knit/fabric texture or extra folds.\nCrisp edges against pure magenta: zero glow, zero halo, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named part does not exist on this character, leave that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. Bare neck ONLY: keep ONLY the bare neck skin and its exact original lightness/shadow gradient from behind the chin down below the collar (chin shadow fades naturally into lighter skin downward — NEVER darken the whole neck uniformly). Extend plain neck skin smoothly upward behind the chin with NO chin or jawline outline drawn across the top, and slightly downward under the collar. Erase the head, face, ears, collar, clothes, and arms to flat pure magenta.\n2. Inner top ONLY (or whole top if no open outer garment): keep the inner shirt, front collar flaps, sweater, or blouse on the trunk in its exact flat shading (never invent knit/fabric texture), extending smoothly outward where an open outer jacket/hoodie covered its sides and shoulders. For off-shoulder, halter-neck, or sleeveless outfits, ALWAYS keep the exposed bare upper chest, collarbone, and bare shoulder skin belonging to the torso between the neck and sleeves (including any small prop sitting on the shoulder) so the shoulders never disappear. Leave the open bare-neck area above the front neckline plain flat pure magenta (do NOT fill the neck opening behind the neck with grey/shadow fabric). Erase any open outer jacket/hoodie panels and hood, sleeves/arms, hands, head/neck skin, and lower garment to flat pure magenta.\n3. Open outer garment, LEFT body panel, lapel, lower coattail, and left half of hood ONLY: keep ONLY the LEFT-side torso front panel/lapel, lower coattail, and left half of the hood/collar of an open jacket, hoodie, cardigan, or coat, preserving its EXACT shaded fabric tint (keep cool/blue-tinted shadows on white fabric — never brighten or whiten shaded fabric). Completely erase the entire outer LEFT sleeve/arm from the inner armhole/shoulder seam outward (including loose/wide kimono, haori, or off-shoulder sleeves, cuffs, wrist beads/tassels, and hands), the inner shirt/sweater, right-side panel, head/neck, and lower garment to flat pure magenta. If the character wears no open outer garment, paint this entire cell plain flat pure magenta. Any brooch, mask, badge, armband, bow, ribbon, or tassel physically strapped onto or hanging from the upper/outer sleeve belongs to the arm layer — completely erase it from this body panel. Keep any tassel, charm, ribbon, or buckle hanging from the coat's own front lapel, hem, or lower coattail.\n4. Open outer garment, RIGHT body panel, lapel, lower coattail, and right half of hood ONLY: keep ONLY the RIGHT-side torso front panel/lapel, lower coattail, and right half of the hood/collar of an open jacket, hoodie, cardigan, or coat, preserving its EXACT shaded fabric tint (keep cool/blue-tinted shadows on white fabric — never brighten or whiten shaded fabric). Completely erase the entire outer RIGHT sleeve/arm from the inner armhole/shoulder seam outward (including loose/wide kimono, haori, or off-shoulder sleeves, cuffs, wrist beads/tassels, and hands), the inner shirt/sweater, left-side panel, head/neck, and lower garment to flat pure magenta. If the character wears no open outer garment, paint this entire cell plain flat pure magenta. Any brooch, mask, badge, armband, bow, ribbon, or tassel physically strapped onto or hanging from the upper/outer sleeve belongs to the arm layer — completely erase it from this body panel. Keep any tassel, charm, ribbon, or buckle hanging from the coat's own front lapel, hem, or lower coattail.\nSquare 1:1.\nCells 3 and 4 frame the FULL lower coat/coattails down to the bottom edge of reference image 1; keep them 100% pixel-locked to cells 3 and 4 of reference image 1 at exact 1:1 scale and full length — NEVER shorten, shrink, or lift the bottom dark-blue triangular coat tails with peach buckles. Cell 3 (jacket_l): keep the ENTIRE left front lapel/panel, the white-bunny hanging tassel with peach diamonds attached to the left coat hem, AND the full left dark-blue lower coat tail with its peach buckle all the way down to its pointed bottom tip; completely erase the outer left kimono sleeve/arm, wrist beads/tassels, upper-sleeve bunny mask, inner white top, skirt, and legs. Cell 4 (jacket_r): keep the ENTIRE right front lapel/panel AND the full right dark-blue lower coat tail with its peach buckle all the way down to its pointed bottom tip; completely erase the outer right kimono sleeve/arm, wrist beads/tassels, inner white top, skirt, and legs. In the previous attempt cell 4 (jacket_r, scale/content mismatch vs input 1:1 match 0.16) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 115,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "retry_of": "In the previous attempt cell 4 (jacket_r, scale/content mismatch vs input 1:1 match 0.16) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1.",
+      "check": "In the previous attempt cell 4 (jacket_r, scale/content mismatch vs input 1:1 match 0.18) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1."
+    },
+    "part4": {
+      "prompt": "Part-separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding hairless character body crop four times on flat pure magenta (#FF00FF) (pairs such as cells 1-2 and cells 3-4 may frame different regions of the character; stay strictly pixel-locked to each cell's own crop in reference image 1).\nReference image 2 and Reference image 3 show the full character (with hair and hairless) as ground truth for every shape, seam, color, and line weight.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom out, shrink, enlarge, rotate, or redraw a miniature version of the part.\nIn each cell, keep ONLY the single named part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero texture, zero leftover skin, zero neighboring clothes or ink lines.\nNatural boundaries: follow the drawing's exact natural contours (complete anime hair strands to their pointed tips, exact garment seams, exact cuffs) — NEVER slice straight vertically or horizontally across a hair strand or fold.\nComplete occluded overlap: where another part covered the named part, continue the named part smoothly underneath with matching line weight and flat shading so no gap opens in motion — without drawing a false border line across the hidden edge (e.g., never draw a chin outline across the top of a neck).\nPreserve exact local shading tint: cool/blue-tinted shadow on a white jacket stays blue-tinted (never whiten shaded fabric); never invent knit/fabric texture or extra folds.\nCrisp edges against pure magenta: zero glow, zero halo, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named part does not exist on this character, leave that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. BOTH arms / sleeves (LEFT and RIGHT) ONLY, strictly PIXEL-LOCKED to reference image 1: keep ONLY the exact left and right sleeves or bare arms from the shoulder down to the cuff/wrist or pocket opening, preserving every drawn fabric fold and ribbed cuff. At each shoulder top, draw a smooth gently rounded sleeve cap tucked slightly inward behind the jacket/torso shoulder seam (NEVER pinch into a razor-thin needle spike, and fill the inner armpit seam cleanly so no gap opens when the arm swings). STRICT POCKET/OCCLUDED SLEEVE RULE: if either arm/sleeve bends into a pocket, behind the hip, or behind the torso, end that sleeve CLEANLY right where it enters the pocket/body — STRICTLY ZERO hallucinated lower forearm, ZERO extra hanging sleeve below the pocket, and ZERO second cuff anywhere outside the drawn sleeve. Erase bare hands/fingers below cuffs, ALL front jacket/coat/haori panels and lapels (including decorative flowers or trim on the front torso belonging to jacket_l/jacket_r), hood, inner top, head/neck, and lower garment to flat pure magenta. Keep any ornament, brooch, mask, badge, armband, bow, ribbon, or tassel physically strapped onto or hanging from the sleeve/arm cleanly with the arm layer so it moves with the sleeve and is never sliced in half.\n2. BOTH bare hands and fingers (LEFT and RIGHT) ONLY, strictly PIXEL-LOCKED to reference image 1: keep every visible hand and finger in exact shape, pose, skin tone, and linework, and smoothly extend each bare wrist 10-15% upward inside its sleeve cuff (plain matching wrist skin, NO cuff outline drawn across the wrist) so zero gap or detachment appears when the arm or hand moves. Erase all sleeves, cuffs, pockets, clothes, and legs to flat pure magenta. If a hand is hidden inside a pocket or behind the body, leave that side plain flat pure magenta.\n3. Lower garment ONLY, strictly PIXEL-LOCKED to reference image 1 (NEVER lift upward, shrink, or crop shorter — if the skirt/trousers reach the bottom of reference image 1, keep them extending all the way down to that EXACT same bottom edge): keep ONLY the skirt, shorts, or trousers from the waist down to its hem, extending the waistband smoothly slightly upward under the top's hem (do NOT include white shirt/inner-top hems hanging over the waist). Erase the top, jacket, sleeves, hands, and bare legs/socks/shoes below the hem to flat pure magenta.\n4. ONLY the portion of BOTH legs (thighs, and socks/shoes ONLY if actually drawn in reference image 1) visible below the lower garment's hem, strictly PIXEL-LOCKED to reference image 1 at 1:1 scale: extend the upper thighs smoothly 15% upward underneath the lower garment hem so zero horizontal gap opens between the hem and legs, and if the character is cropped at the thighs or knees, end cleanly at the exact bottom edge of reference image 1 — NEVER invent hidden knees, calves, socks, or shoes and NEVER enlarge or shift legs upward into the torso. Erase the lower garment, top, arms, and hands to flat pure magenta. If the character is cropped above the legs (no legs visible below the pants/skirt), paint this entire cell plain flat pure magenta.\nSquare 1:1.\nCells 3 and 4 use a TIGHT lower-body framing in reference image 1; keep them 100% pixel-locked to cells 3 and 4 of reference image 1 at exact 1:1 scale and position. Cell 3 (lower): ONLY the dark pleated skirt, waistband belt, bow/bunny waist charm, and hanging white tassel — completely ERASE the outer dark-blue coat tails with peach buckles/leaf motifs on the far left and right (those belong to jacket_l/jacket_r). Cell 4 (leg): ONLY the visible bare/bandaged/gartered upper thighs from just under the skirt hem down to the EXACT bottom edge of reference image 1 — zero upward lift, zero zooming, zero invented knees, calves, socks, or shoes. In the previous attempt cell 3 (lower, scale/content mismatch vs input 1:1 match 0.17); cell 4 (leg, scale/content mismatch vs input 1:1 match 0.17) shifted or shrank out of place; keep every part strictly pixel-locked to reference image 1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 111,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "merged_cells": [
+        0,
+        1
+      ],
+      "check": "ok"
+    },
+    "part_neck": {
+      "prompt": "Zoomed 2x2 neck-and-collar separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding the EXACT SAME zoomed hairless character neck, lower jawline, and collar crop four times on flat pure magenta (#FF00FF).\nReference image 2 (hairless full character) and Reference image 3 (original full character) provide exact colors, line weight, and cel shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Keep the EXACT same scale and collar anchor position as reference image 1 in every cell — NEVER zoom in, shrink, enlarge, or shift the collar upward.\nIMPORTANT — UPRIGHT NECK STRAIGHTENING (Cells 1 & 2 ONLY):\nBecause a character's head may tilt in the source illustration, simply tracing a tilted cutout makes the neck cylinder lean diagonally in the rigged neutral pose. Therefore, in Cells 1 and 2, anchor the bottom of the neck squarely at the EXACT (x, y) collar opening of reference image 1, and gently STRAIGHTEN the bare neck column so its central axis rises STRAIGHT VERTICALLY UPWARD (0-degree upright vertical axis, symmetrical gently tapered left and right neck outlines — NOT leaning left or right, NOT a skewed parallelogram), while keeping the exact original neck width, skin color, line weight, and shading.\nIn Cells 3 and 4 (back collar and front collar), stay 100% STRICTLY PIXEL-LOCKED to reference image 1 with zero shift, zero zoom, and zero tilt change.\n\nIn each cell, keep ONLY the single named part and erase EVERYTHING else to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero halo, zero blur, zero pure magenta fringe. Zero grid lines, zero borders, zero frames, zero text, zero numbers anywhere.\nIf a cell's named part does not exist on this character, paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. Complete TALL UPRIGHT bare neck cylinder ONLY, anchored at the EXACT (x, y) collar opening of reference image 1 and straightened to a clean 0-degree vertical posture (NEVER lean diagonally left or right, NEVER curve like a banana, NEVER thicken or enlarge): keep the character's exact narrow neck width, exact natural unshadowed base neck skin color, line weight, and any anatomical neck details (collarbone lines, tendons, Adam's apple, or tight choker/band). Draw smooth, symmetric, gently tapered left and right neck outlines rising STRAIGHT VERTICALLY UPWARD all the way behind the lower face up to mid-cheek/mouth height as ONE tall continuous seamless cylinder ending in a clean smooth convex/rounded dome top (ZERO concave chin cutout, ZERO V-notch at the top, ZERO diagonal lean/skew, ZERO chin outline, ZERO jawline seam), and extend the bottom smoothly slightly behind the front collar opening (ZERO collar border line). Remove darker cast chin shadow under the jaw and fill smoothly with matching main neck base skin. Erase the head, face, jaw, ears, hair, ALL collars, hood, shoulders, and chest clothes to flat pure magenta.\n2. Cast chin and jawline shadow on the UPRIGHT straightened neck ONLY, strictly at the EXACT chin-under-neck (x, y) height of reference image 1 (NEVER slide downward onto the lower neck or chest, NEVER widen outside the upright neck width of cell 1): keep ONLY the darker shadow cast by the chin and jaw onto the top of the upright neck in its exact drawn color/tint and cel-shaded or soft edge style, with a smooth level or gently curved lower shadow edge directly beneath the chin and extending slightly upward behind the chin line. Erase all lighter neck skin, neck side outlines outside the shadow, the head, face, jaw, ears, collars, clothes, and hair to flat pure magenta. If the drawing has no distinct cast shadow on the neck, paint this entire cell plain flat pure magenta.\n3. Innermost back collar wall directly BEHIND the neck ONLY, 100% strictly PIXEL-LOCKED to reference image 1 (exact same (x, y) pixel position and size — NEVER lift upward, enlarge, or include outer shoulder hood/jacket): keep ONLY the small interior rear wall of the shirt collar, turtleneck rear band, or innermost neckline rim directly touching the left and right sides behind the neck, connecting smoothly across behind where the neck covered it. Erase the bare neck skin, front collar flaps/lapels in front of the neck, outer hood/jacket shoulders, front chest sweater/shirt, head, jaw, and ears to flat pure magenta. If the garment has no visible inner back collar behind the neck, paint this entire cell plain flat pure magenta.\n4. Front collar flaps, front neckline rim, and supporting front upper garment sitting IN FRONT of the neck ONLY, 100% strictly PIXEL-LOCKED to reference image 1 (keep the exact same (x, y) pixel position, scale, and bottom edge touching the tile bottom — NEVER lift upward, shift left/right, shrink, zoom, or re-center): keep ONLY the front collar flaps/points, crisp front neckline outline, front buttons/tie/bow/ribbon/scarf, and the front chest/sweater/top below the neckline down to the exact bottom edge of reference image 1 (leaving the open throat/neck opening above and between the front collar flaps 100% clean flat pure magenta: ZERO back collar inside the throat opening, ZERO bare neck skin, ZERO grey residue). Erase the bare neck, back collar behind the neck, outer open jacket/hood on the shoulders, head, jaw, ears, and hair to flat pure magenta.\nSquare 1:1.\nCRITICAL FIX: Keep collar opening y-position and scale 100% STRICTLY PIXEL-LOCKED to reference image 1 across all 4 cells. Cell 1 (neck_base): draw ONLY pure bare skin neck cylinder — ZERO white mock-neck collar ring at the bottom! Anchor the bottom cleanly at collar level and extend the tall smooth upright vertical cylinder HIGH UPWARD behind the lower cheeks/mouth (y around 14-20% of tile, well above the chin!) ending in a rounded dome top. Cell 2 (neck_shadow): cast chin shadow directly under the chin at exact ref 1 height. Cell 3 (collar_back): inner rear white mock-neck rim at EXACT ref 1 y-position. Cell 4 (collar_front): white mock-neck front collar + blue cord + crescent pendant + white top down to exact bottom edge at EXACT ref 1 scale and y-position — ZERO upward shift, ZERO light-blue haori collar flaps.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 129,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_base": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding the EXACT SAME hairless character head four times on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (calm — face_clean) Blank smooth hairless head and face base ONLY: keep the exact bald cranium, forehead, cheeks, jawline, chin, neck silhouette, and any permanent skin markings (freckles, moles, scars) in their exact skin tone and shading. Completely erase BOTH eyes (sclera, irises, pupils, lashes, creases, under-eye lines), BOTH eyebrows, the nose, the mouth, any cheek blush or tears, and BOTH protruding ears, filling the inner face seamlessly with matching smooth base skin. Paint everything outside the head silhouette flat pure magenta.\n2. (calm — ear_l) LEFT ear (viewer's left side of the head) ONLY: keep ONLY the protruding outer ear (helix, inner folds/shading, earlobe, pointed/elf tip or attached earrings/piercings if drawn) on the LEFT side of the image at its exact pixel position, extending slightly inward behind the cheek contour. Erase the head, face, right ear, neck, and everything else to flat pure magenta. If no left ear is drawn, paint this cell flat pure magenta.\n3. (calm — ear_r) RIGHT ear (viewer's right side of the head) ONLY: keep ONLY the protruding outer ear (helix, inner folds/shading, earlobe, pointed/elf tip or attached earrings/piercings if drawn) on the RIGHT side of the image at its exact pixel position, extending slightly inward behind the cheek contour. Erase the head, face, left ear, neck, and everything else to flat pure magenta. If no right ear is drawn, paint this cell flat pure magenta.\n4. (calm — nose) Nose ONLY: keep ONLY the nose mark (dot, tick, bridge line, nostrils, or soft nose-tip/cast shadow — faithfully matching the drawing without inventing extra lines) at its exact pixel coordinates. Erase eyes, brows, mouth, blush, surrounding face skin, and head outline to flat pure magenta.\nSquare 1:1.\nCRITICAL FIX: In cell 4 (nose), keep ONLY the tiny delicate anime nose dot/tick mark from reference image 1 — STRICTLY ZERO white circle, ZERO bright white pinhead dot, ZERO white highlight above the nose. Keep cells 1-3 strictly pixel-locked as clean bald face and left/right ears.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 89,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_eye1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (calm — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n2. (smile — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n3. (wow — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n4. (love — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 83,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_iris1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (calm — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n2. (smile — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n3. (wow — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n4. (love — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\nSquare 1:1.\nCell 4 (love — iris): preserve rich sky-blue iris body and vertical pupil shading under the half-lowered lid — NEVER bleach the iris center pure white.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 104,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_lash1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (calm — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\n2. (smile — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\n3. (wow — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\n4. (love — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 75,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_brow1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (calm — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\n2. (smile — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\n3. (wow — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\n4. (love — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 79,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_lid1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (calm — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\n2. (smile — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\n3. (wow — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\n4. (love — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 75,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_brow2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (proud — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\n2. (shy — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\n3. (pout — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\n4. (sad — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 94,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_brow3": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (wink — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\n2. (_half — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\n3. (laugh — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\n4. (_shut — brow) Eyebrows (LEFT and RIGHT) ONLY: keep ONLY the full eyebrow strokes (whether thin lines, thick tapered brows, split brows, or inner furrow marks drawn on the brows) in their exact color, line weight, and pixel position, even when furrowed low near the eyes. Erase ALL eyelid creases, eyelashes, eyes, irises, cast shadows, and face skin to flat pure magenta. Zero skin halo around the strokes.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 74,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_lash2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (proud — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\n2. (shy — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\n3. (pout — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\n4. (sad — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 90,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_lash3": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (wink — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\n2. (_half — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\n3. (laugh — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\n4. (_shut — lash) Upper eyelashes, eye corners, and upper eyelid creases (LEFT and RIGHT) ONLY: keep the complete continuous upper lash line, tapered outer-corner lash wings, colored corner shading, inner tear-duct line, and any upper eyelid fold/crease line above the eye (never invent a crease if the character has monolids; for any closed/squinted eye keep ONLY the complete closed-eye lash curve and corner tips). NEVER leave a gap in the upper lash where it overlaps the iris. Erase ALL irises, pupils, sclera, lower eyelashes, eyebrows, tears, and face skin to flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 92,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_lid2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (proud — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\n2. (shy — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\n3. (pout — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\n4. (sad — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 94,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_lid3": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (wink — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\n2. (_half — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\n3. (laugh — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\n4. (_shut — lid) Lower eyelashes and lower eyelid rim (LEFT and RIGHT) ONLY: keep ONLY the lower eyelid rim line, lower lashes (whether continuous, feathery, broken, or dotted — faithfully matching the drawing without inventing extra lashes), and any thin under-eye lid line directly along the lower rim. Erase ALL upper eyelashes, outer upper wings, irises, pupils, sclera, tears, eyebrows, blush, and face skin to flat pure magenta. If an eye is closed, paint that eye area plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 89,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_eye2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (proud — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n2. (shy — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n3. (pout — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n4. (sad — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 83,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_eye3": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (wink — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n2. (_half — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n3. (laugh — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n4. (_shut — eye) Pure eyeball sclera (LEFT and RIGHT) ONLY: keep ONLY the eyeball opening surface behind the lashes in its exact drawn sclera color and shading (preserving any cool/warm cast shadow gradient under the upper eyelid — never force pure white if the drawing uses shaded or tinted sclera). Completely erase the iris, pupil, iris outline, catchlights, and tears, seamlessly filling where the iris stood with matching smooth horizontal sclera shading. Erase ALL upper/lower eyelashes, eyelid creases, eyebrows, and face skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 91,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_iris2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (proud — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n2. (shy — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n3. (pout — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n4. (sad — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 98,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_iris3": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (wink — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n2. (_half — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n3. (laugh — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\n4. (_shut — iris) Complete colored irises and pupils (LEFT and RIGHT) ONLY: keep ONLY the full iris body, pupil (whether round, slit, shaped, or gradient), internal iris gradients, lower reflected glow, and thin limbal outer border, smoothly completing the top curve of each iris oval where the upper eyelash overlapped it so no flat cut appears. Erase ALL upper/lower eyelashes, eyelid creases, sclera, specular catchlights (fill catchlight spots smoothly with matching local iris color), tears, eyebrows, and skin to flat pure magenta. If an eye is tightly shut, leave that eye plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 77,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_hl1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (calm — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta. Keep catchlights crisp, small, and localized — NEVER paint a large opaque white or pale patch covering most of the iris.\n2. (smile — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta. Keep catchlights crisp, small, and localized — NEVER paint a large opaque white or pale patch covering most of the iris.\n3. (wow — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta. Keep catchlights crisp, small, and localized — NEVER paint a large opaque white or pale patch covering most of the iris.\n4. (love — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta. Keep catchlights crisp, small, and localized — NEVER paint a large opaque white or pale patch covering most of the iris.\nSquare 1:1.\nCell 4 (love — hl): keep ONLY small glossy white specular catchlight dots/crescents, NEVER paint a large opaque white/pale-blue patch covering the whole iris.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 111,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_hl2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (proud — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta.\n2. (shy — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta.\n3. (pout — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta.\n4. (sad — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 99,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_hl3": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed eye-and-brow crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (wink — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta.\n2. (_half — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta.\n3. (laugh — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta.\n4. (_shut — hl) Eye specular highlights, catchlights, and tears (LEFT and RIGHT) ONLY: keep ONLY the glossy catchlights (dots, crescents, stars, hearts, ring reflections, or watery sheen along the rim) and any welling tear beads or tear drops at their exact pixel position, shape, and color. Erase ALL iris color, pupils, limbal rings, eyelashes, sclera, eyebrows, and face skin to flat pure magenta. If a cell has no visible highlights or tears (e.g., tightly shut eyes), paint that cell plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 73,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_mouth1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed mouth crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (calm — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n2. (smile — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n3. (laugh — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n4. (wow — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 96,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_mouth2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed mouth crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (love — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n2. (wink — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n3. (proud — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n4. (shy — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 72,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_mouth3": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed mouth crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (pout — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n2. (sad — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n3. (_a — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n4. (_i — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 78,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_mouth4": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed mouth crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (_u — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n2. (_o — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n3. (calm — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\n4. (smile — mouth) Mouth lips and dark oral cavity ONLY: for a closed mouth keep ONLY the lip line, lip tint/gloss, corner dimples, and subtle under-lip shadow if drawn; for an open mouth keep ONLY the lip outline/tint and the complete smooth dark oral cavity interior with teeth and tongue cleanly erased and filled with matching deep cavity shading. Erase ALL teeth, fangs, tongue, nose, cheek blush, chin outline, and face skin to flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 81,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_teeth1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed mouth crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (laugh — teeth) Teeth ONLY: keep ONLY the visible upper and/or lower teeth (including fangs/canines if drawn) in their exact contour, color, and shading at exact pixel coordinates. Erase ALL lips, tongue, dark oral cavity, nose, and face skin to flat pure magenta. If the mouth is closed or shows no teeth, paint that entire cell plain flat pure magenta.\n2. (wow — teeth) Teeth ONLY: keep ONLY the visible upper and/or lower teeth (including fangs/canines if drawn) in their exact contour, color, and shading at exact pixel coordinates. Erase ALL lips, tongue, dark oral cavity, nose, and face skin to flat pure magenta. If the mouth is closed or shows no teeth, paint that entire cell plain flat pure magenta.\n3. (wink — teeth) Teeth ONLY: keep ONLY the visible upper and/or lower teeth (including fangs/canines if drawn) in their exact contour, color, and shading at exact pixel coordinates. Erase ALL lips, tongue, dark oral cavity, nose, and face skin to flat pure magenta. If the mouth is closed or shows no teeth, paint that entire cell plain flat pure magenta.\n4. (_a — teeth) Teeth ONLY: keep ONLY the visible upper and/or lower teeth (including fangs/canines if drawn) in their exact contour, color, and shading at exact pixel coordinates. Erase ALL lips, tongue, dark oral cavity, nose, and face skin to flat pure magenta. If the mouth is closed or shows no teeth, paint that entire cell plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 76,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_teeth2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed mouth crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (_i — teeth) Teeth ONLY: keep ONLY the visible upper and/or lower teeth (including fangs/canines if drawn) in their exact contour, color, and shading at exact pixel coordinates. Erase ALL lips, tongue, dark oral cavity, nose, and face skin to flat pure magenta. If the mouth is closed or shows no teeth, paint that entire cell plain flat pure magenta.\n2. (_o — teeth) Teeth ONLY: keep ONLY the visible upper and/or lower teeth (including fangs/canines if drawn) in their exact contour, color, and shading at exact pixel coordinates. Erase ALL lips, tongue, dark oral cavity, nose, and face skin to flat pure magenta. If the mouth is closed or shows no teeth, paint that entire cell plain flat pure magenta.\n3. (love — teeth) Teeth ONLY: keep ONLY the visible upper and/or lower teeth (including fangs/canines if drawn) in their exact contour, color, and shading at exact pixel coordinates. Erase ALL lips, tongue, dark oral cavity, nose, and face skin to flat pure magenta. If the mouth is closed or shows no teeth, paint that entire cell plain flat pure magenta.\n4. (sad — teeth) Teeth ONLY: keep ONLY the visible upper and/or lower teeth (including fangs/canines if drawn) in their exact contour, color, and shading at exact pixel coordinates. Erase ALL lips, tongue, dark oral cavity, nose, and face skin to flat pure magenta. If the mouth is closed or shows no teeth, paint that entire cell plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 79,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_tongue1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed mouth crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (laugh — tongue) Tongue ONLY: keep ONLY the visible tongue body, tip, center shading/highlight, and exact color at exact pixel coordinates (whether inside the mouth or sticking out past the lips). Erase ALL lips, teeth, dark oral cavity, nose, and face skin to flat pure magenta. If no tongue is visible, paint that entire cell plain flat pure magenta.\n2. (wow — tongue) Tongue ONLY: keep ONLY the visible tongue body, tip, center shading/highlight, and exact color at exact pixel coordinates (whether inside the mouth or sticking out past the lips). Erase ALL lips, teeth, dark oral cavity, nose, and face skin to flat pure magenta. If no tongue is visible, paint that entire cell plain flat pure magenta.\n3. (wink — tongue) Tongue ONLY: keep ONLY the visible tongue body, tip, center shading/highlight, and exact color at exact pixel coordinates (whether inside the mouth or sticking out past the lips). Erase ALL lips, teeth, dark oral cavity, nose, and face skin to flat pure magenta. If no tongue is visible, paint that entire cell plain flat pure magenta.\n4. (_a — tongue) Tongue ONLY: keep ONLY the visible tongue body, tip, center shading/highlight, and exact color at exact pixel coordinates (whether inside the mouth or sticking out past the lips). Erase ALL lips, teeth, dark oral cavity, nose, and face skin to flat pure magenta. If no tongue is visible, paint that entire cell plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 69,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_tongue2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four zoomed mouth crops from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (_i — tongue) Tongue ONLY: keep ONLY the visible tongue body, tip, center shading/highlight, and exact color at exact pixel coordinates (whether inside the mouth or sticking out past the lips). Erase ALL lips, teeth, dark oral cavity, nose, and face skin to flat pure magenta. If no tongue is visible, paint that entire cell plain flat pure magenta.\n2. (_o — tongue) Tongue ONLY: keep ONLY the visible tongue body, tip, center shading/highlight, and exact color at exact pixel coordinates (whether inside the mouth or sticking out past the lips). Erase ALL lips, teeth, dark oral cavity, nose, and face skin to flat pure magenta. If no tongue is visible, paint that entire cell plain flat pure magenta.\n3. (love — tongue) Tongue ONLY: keep ONLY the visible tongue body, tip, center shading/highlight, and exact color at exact pixel coordinates (whether inside the mouth or sticking out past the lips). Erase ALL lips, teeth, dark oral cavity, nose, and face skin to flat pure magenta. If no tongue is visible, paint that entire cell plain flat pure magenta.\n4. (sad — tongue) Tongue ONLY: keep ONLY the visible tongue body, tip, center shading/highlight, and exact color at exact pixel coordinates (whether inside the mouth or sticking out past the lips). Erase ALL lips, teeth, dark oral cavity, nose, and face skin to flat pure magenta. If no tongue is visible, paint that entire cell plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 75,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_blush1": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four hairless heads from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (smile — blush) Cheek blush, facial flush, and emotional face shading ONLY: keep ONLY the cheek blush gradients, blush hatch lines, nose-bridge/tip flush, or emotional face-top shadow tint at their exact pixel coordinates. Erase ALL eyes, eyebrows, eyelashes, nose ink, mouth, ears, and neutral unblushed base skin to flat pure magenta. If a cell has no blush or flush, paint that cell plain flat pure magenta.\n2. (laugh — blush) Cheek blush, facial flush, and emotional face shading ONLY: keep ONLY the cheek blush gradients, blush hatch lines, nose-bridge/tip flush, or emotional face-top shadow tint at their exact pixel coordinates. Erase ALL eyes, eyebrows, eyelashes, nose ink, mouth, ears, and neutral unblushed base skin to flat pure magenta. If a cell has no blush or flush, paint that cell plain flat pure magenta.\n3. (wow — blush) Cheek blush, facial flush, and emotional face shading ONLY: keep ONLY the cheek blush gradients, blush hatch lines, nose-bridge/tip flush, or emotional face-top shadow tint at their exact pixel coordinates. Erase ALL eyes, eyebrows, eyelashes, nose ink, mouth, ears, and neutral unblushed base skin to flat pure magenta. If a cell has no blush or flush, paint that cell plain flat pure magenta.\n4. (love — blush) Cheek blush, facial flush, and emotional face shading ONLY: keep ONLY the cheek blush gradients, blush hatch lines, nose-bridge/tip flush, or emotional face-top shadow tint at their exact pixel coordinates. Erase ALL eyes, eyebrows, eyelashes, nose ink, mouth, ears, and neutral unblushed base skin to flat pure magenta. If a cell has no blush or flush, paint that cell plain flat pure magenta.\nSquare 1:1.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 81,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    },
+    "f_blush2": {
+      "prompt": "Facial sub-part separation sheet for 2D Live2D character rigging, edited strictly in place.\nReference image 1 is the sheet to edit: a 2x2 grid holding four hairless heads from four expressions of the same character on flat pure magenta (#FF00FF).\nReference image 2 shows the character's hairless expression reference as ground truth for exact colors, line weight, and shading.\n\nReturn the exact same 2x2 sheet at the exact same layout and size. Every cell stays strictly PIXEL-LOCKED to reference image 1: identical placement inside its cell, identical scale, identical tilt, identical line weight, flat colors, and cel shading. NEVER re-center, zoom, shrink, enlarge, rotate, or redraw a part at a different position.\nIn each cell, keep ONLY the single named facial sub-part and erase EVERYTHING else in that cell to one flat solid pure magenta (#FF00FF): zero gradient, zero shadow, zero skin halo, zero neighboring strokes, zero leftover lines.\nCrisp razor-clean edges against pure magenta: zero glow, zero white halo around dark strokes, zero blur, zero pure magenta fringe. Zero grid lines, zero cell borders, zero frames, zero labels, zero text, zero numbers anywhere — between cells there is only uninterrupted flat pure magenta (#FF00FF).\nIf a cell's named sub-part is not visible in that cell (for example: irises, sclera, lower lashes, or highlights on a tightly shut eye; or teeth/tongue on a closed mouth), paint that entire cell plain flat pure magenta (#FF00FF).\n\nCells, left to right, top to bottom:\n1. (proud — blush) Cheek blush, facial flush, and emotional face shading ONLY: keep ONLY the cheek blush gradients, blush hatch lines, nose-bridge/tip flush, or emotional face-top shadow tint at their exact pixel coordinates. Erase ALL eyes, eyebrows, eyelashes, nose ink, mouth, ears, and neutral unblushed base skin to flat pure magenta. If a cell has no blush or flush, paint that cell plain flat pure magenta. Keep blush and nose-tip tint soft and translucent — NEVER draw an opaque white dot or hard solid circle on the nose.\n2. (shy — blush) Cheek blush, facial flush, and emotional face shading ONLY: keep ONLY the cheek blush gradients, blush hatch lines, nose-bridge/tip flush, or emotional face-top shadow tint at their exact pixel coordinates. Erase ALL eyes, eyebrows, eyelashes, nose ink, mouth, ears, and neutral unblushed base skin to flat pure magenta. If a cell has no blush or flush, paint that cell plain flat pure magenta. Keep blush and nose-tip tint soft and translucent — NEVER draw an opaque white dot or hard solid circle on the nose.\n3. (pout — blush) Cheek blush, facial flush, and emotional face shading ONLY: keep ONLY the cheek blush gradients, blush hatch lines, nose-bridge/tip flush, or emotional face-top shadow tint at their exact pixel coordinates. Erase ALL eyes, eyebrows, eyelashes, nose ink, mouth, ears, and neutral unblushed base skin to flat pure magenta. If a cell has no blush or flush, paint that cell plain flat pure magenta. Keep blush and nose-tip tint soft and translucent — NEVER draw an opaque white dot or hard solid circle on the nose.\n4. (sad — blush) Cheek blush, facial flush, and emotional face shading ONLY: keep ONLY the cheek blush gradients, blush hatch lines, nose-bridge/tip flush, or emotional face-top shadow tint at their exact pixel coordinates. Erase ALL eyes, eyebrows, eyelashes, nose ink, mouth, ears, and neutral unblushed base skin to flat pure magenta. If a cell has no blush or flush, paint that cell plain flat pure magenta. Keep blush and nose-tip tint soft and translucent — NEVER draw an opaque white dot or hard solid circle on the nose.\nSquare 1:1.\nCell 4 (sad — blush): keep ONLY soft translucent rosy cheek flush and subtle nose-tip pink tint — ZERO opaque white dot or hard circle on the nose.",
+      "backend": "codex",
+      "model": "gpt-6.1-sol",
+      "seconds": 107,
+      "ok": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "raw": ".png",
+      "check": "ok"
+    }
+  },
+  "created": "2026-12-26T22:43:02",
+  "judge": {
+    "ok": true,
+    "people": 1,
+    "view": "front",
+    "face_hidden": 0.0,
+    "note": "The single large character faces forward with both eyes, nose, and mouth visible, making her suitable for a front-facing 2D puppet.",
+    "stop": []
+  },
+  "expr_n": 2,
+  "expr_ratio": 1.033,
+  "expr_fill": 0.94,
+  "head_crop": [
+    283,
+    115,
+    380
+  ],
+  "part_crops": {
+    "part1": [
+      155.2,
+      -28.3,
+      620.6
+    ],
+    "part2": [
+      108.14,
+      14.64,
+      825.72
+    ],
+    "part3": [
+      -71.02,
+      381.48,
+      1081.04
+    ],
+    "part4": [
+      -165.6,
+      416.4,
+      1270.2
+    ],
+    "part_neck": [
+      235.5,
+      269.4,
+      452.6
+    ]
+  },
+  "face_part_crops": {
+    "cell": [
+      512,
+      512
+    ],
+    "head": [
+      0.0,
+      0.0,
+      512.0
+    ],
+    "face": [
+      0.0,
+      0.0,
+      512.0
+    ],
+    "eyes": [
+      57.48,
+      65.36,
+      404.04
+    ],
+    "mouth": [
+      179.32,
+      325.32,
+      162.36
+    ]
+  },
+  "report": {
+    "sheets": {
+      "cutout": {
+        "seconds": 65,
+        "size": [
+          941,
+          1672
+        ],
+        "check": "ok"
+      },
+      "plate": {
+        "seconds": 94,
+        "size": [
+          941,
+          1672
+        ],
+        "check": "ok"
+      },
+      "bald": {
+        "seconds": 73,
+        "size": [
+          941,
+          1671
+        ],
+        "check": "ok"
+      },
+      "expr1": {
+        "seconds": 85,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "expr2": {
+        "seconds": 82,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "expr3": {
+        "seconds": 87,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "expr4": {
+        "seconds": 72,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "expr5": {
+        "seconds": 78,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "part1": {
+        "seconds": 94,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "part2": {
+        "seconds": 98,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "part3": {
+        "seconds": 107,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "part4": {
+        "seconds": 111,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "part_neck": {
+        "seconds": 129,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_base": {
+        "seconds": 89,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_eye1": {
+        "seconds": 83,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_iris1": {
+        "seconds": 104,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_lash1": {
+        "seconds": 75,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_brow1": {
+        "seconds": 79,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_lid1": {
+        "seconds": 75,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_brow2": {
+        "seconds": 94,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_brow3": {
+        "seconds": 74,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_lash2": {
+        "seconds": 90,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_lash3": {
+        "seconds": 92,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_lid2": {
+        "seconds": 94,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_lid3": {
+        "seconds": 89,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_eye2": {
+        "seconds": 83,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_eye3": {
+        "seconds": 91,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_iris2": {
+        "seconds": 98,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_iris3": {
+        "seconds": 77,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_hl1": {
+        "seconds": 111,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_hl2": {
+        "seconds": 99,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_hl3": {
+        "seconds": 73,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_mouth1": {
+        "seconds": 96,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_mouth2": {
+        "seconds": 72,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_mouth3": {
+        "seconds": 78,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_mouth4": {
+        "seconds": 81,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_teeth1": {
+        "seconds": 76,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_teeth2": {
+        "seconds": 79,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_tongue1": {
+        "seconds": 69,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_tongue2": {
+        "seconds": 75,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_blush1": {
+        "seconds": 81,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      },
+      "f_blush2": {
+        "seconds": 107,
+        "size": [
+          1254,
+          1254
+        ],
+        "check": "ok"
+      }
+    },
+    "matte_junk": {
+      "cutout": 0.0,
+      "bald": 0.0
+    },
+    "cells_iou": [
+      0.999,
+      0.999,
+      0.999,
+      0.997,
+      0.997,
+      0.997,
+      0.998,
+      0.991,
+      0.998,
+      0.999,
+      0.999,
+      0.999,
+      0.999,
+      0.999,
+      0.999
+    ],
+    "expr": {
+      "inplace": true,
+      "cell": [
+        512,
+        512
+      ],
+      "n": 2,
+      "sheets": 5,
+      "ratio": 1.014
+    },
+    "reg_cutout": {
+      "ncc_before": 0.997,
+      "ncc": 0.9972,
+      "shift": [
+        0.04,
+        -0.02
+      ],
+      "scale": [
+        0.9994,
+        0.9998
+      ]
+    },
+    "reg_bald": {
+      "ncc_before": 0.9634,
+      "ncc": 0.9899,
+      "shift": [
+        2.43,
+        2.41
+      ],
+      "scale": [
+        0.9889,
+        0.9963
+      ]
+    },
+    "reg_plate": {
+      "ncc_before": 0.0598,
+      "ncc": 0.0598,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    "face_parts_ai": {
+      "used": true,
+      "sheets": 29,
+      "total": 29,
+      "replaced": 154
+    },
+    "face": {
+      "cell": [
+        512,
+        512
+      ],
+      "head_w": 369.0,
+      "eyes": [
+        [
+          123,
+          264,
+          222,
+          319
+        ],
+        [
+          302,
+          269,
+          396,
+          312
+        ]
+      ],
+      "mouth": [
+        233,
+        378,
+        288,
+        439
+      ],
+      "sprites": 236,
+      "skinfx": {
+        "smile": 0.01,
+        "laugh": 0.019,
+        "wow": 0.01,
+        "love": 0.068,
+        "proud": 0.003,
+        "shy": 0.021,
+        "pout": 0.007
+      }
+    },
+    "place": {
+      "scale": 0.411,
+      "match": 0.985,
+      "ecc": [
+        0.961,
+        0.991
+      ],
+      "face_ncc": [
+        0.592,
+        0.613
+      ],
+      "face_shift": [
+        1.0,
+        1.06
+      ],
+      "skin_gain": [
+        1.0,
+        0.968,
+        0.979
+      ]
+    },
+    "features": {
+      "eyeL": {
+        "by": "상자",
+        "ref": "민머리 판",
+        "scale": 1.017,
+        "shift": [
+          -0.63,
+          -1.43
+        ],
+        "used": true
+      },
+      "eyeR": {
+        "by": "상자",
+        "ref": "민머리 판",
+        "scale": 1.017,
+        "shift": [
+          -1.45,
+          -1.43
+        ],
+        "used": true
+      },
+      "mouth": {
+        "by": "상자",
+        "ref": "민머리 판",
+        "scale": 1.0,
+        "shift": [
+          -1.25,
+          -1.64
+        ],
+        "used": true
+      },
+      "eye_gap": [
+        0.218,
+        0.207
+      ]
+    },
+    "emotion_lock": {
+      "smile": {
+        "eyeR": {
+          "sx": 0.922,
+          "dx": -0.0,
+          "dy": 0.0
+        }
+      },
+      "laugh": {
+        "eyeL": {
+          "sx": 0.941,
+          "dx": -1.2,
+          "dy": 9.9
+        },
+        "eyeR": {
+          "sx": 1.0,
+          "dx": 1.2,
+          "dy": 12.4
+        }
+      },
+      "wow": {
+        "eyeL": {
+          "sx": 1.0,
+          "dx": -0.0,
+          "dy": 18.1
+        },
+        "eyeR": {
+          "sx": 0.884,
+          "dx": -0.0,
+          "dy": 18.1
+        }
+      },
+      "love": {
+        "eyeL": {
+          "sx": 1.0,
+          "dx": 0.0,
+          "dy": 9.6
+        },
+        "eyeR": {
+          "sx": 0.892,
+          "dx": 0.0,
+          "dy": 10.6
+        }
+      },
+      "wink": {
+        "eyeL": {
+          "sx": 1.0,
+          "dx": -0.0,
+          "dy": 1.6
+        },
+        "eyeR": {
+          "sx": 0.907,
+          "dx": -0.0,
+          "dy": 0.0
+        }
+      },
+      "proud": {
+        "eyeL": {
+          "sx": 0.95,
+          "dx": -0.0,
+          "dy": -0.1
+        },
+        "eyeR": {
+          "sx": 0.915,
+          "dx": 0.0,
+          "dy": -0.0
+        }
+      },
+      "shy": {
+        "eyeL": {
+          "sx": 0.919,
+          "dx": -0.0,
+          "dy": -0.1
+        },
+        "eyeR": {
+          "sx": 0.899,
+          "dx": -0.0,
+          "dy": -0.0
+        }
+      },
+      "pout": {
+        "eyeL": {
+          "sx": 0.926,
+          "dx": -0.0,
+          "dy": -0.0
+        },
+        "eyeR": {
+          "sx": 0.915,
+          "dx": 0.0,
+          "dy": -0.0
+        }
+      },
+      "sad": {
+        "eyeL": {
+          "sx": 1.0,
+          "dx": 0.0,
+          "dy": 2.6
+        },
+        "eyeR": {
+          "sx": 0.892,
+          "dx": -0.0,
+          "dy": 2.6
+        }
+      },
+      "_half": {
+        "eyeL": {
+          "sx": 1.0,
+          "dx": 0.0,
+          "dy": -1.1
+        }
+      }
+    },
+    "face_ratio": {
+      "ok": true,
+      "rows": [
+        {
+          "id": "calm",
+          "ko": "평온",
+          "how": "",
+          "d": {
+            "gap": -0.19,
+            "width": 0.19,
+            "height": -0.19,
+            "eye_mouth": 0.1
+          },
+          "shut": false,
+          "tol": 1.5,
+          "ok": true
+        },
+        {
+          "id": "smile",
+          "ko": "미소",
+          "how": "뜬 눈 · 뜬 눈",
+          "d": {
+            "gap": 0.52,
+            "width": 0.03,
+            "height": -4.43,
+            "eye_mouth": 0.55
+          },
+          "shut": true,
+          "tol": 4.0,
+          "ok": true
+        },
+        {
+          "id": "laugh",
+          "ko": "폭소",
+          "how": "감은 눈 · 감은 눈",
+          "d": {
+            "gap": -3.51,
+            "width": -0.54,
+            "height": -6.48,
+            "eye_mouth": -7.18
+          },
+          "shut": true,
+          "tol": 4.0,
+          "ok": true
+        },
+        {
+          "id": "wow",
+          "ko": "감탄",
+          "how": "뜬 눈 · 뜬 눈",
+          "d": {
+            "gap": -0.49,
+            "width": 0.91,
+            "height": 5.68,
+            "eye_mouth": -9.28
+          },
+          "shut": true,
+          "tol": 4.0,
+          "ok": true
+        },
+        {
+          "id": "love",
+          "ko": "설렘",
+          "how": "뜬 눈 · 뜬 눈",
+          "d": {
+            "gap": -0.59,
+            "width": 0.87,
+            "height": -3.88,
+            "eye_mouth": -0.33
+          },
+          "shut": true,
+          "tol": 4.0,
+          "ok": true
+        },
+        {
+          "id": "wink",
+          "ko": "윙크",
+          "how": "감은 눈 · 뜬 눈",
+          "d": {
+            "gap": -0.89,
+            "width": -0.38,
+            "height": -2.79,
+            "eye_mouth": -2.4
+          },
+          "shut": true,
+          "tol": 4.0,
+          "ok": true
+        },
+        {
+          "id": "proud",
+          "ko": "뿌듯",
+          "how": "뜬 눈 · 뜬 눈",
+          "d": {
+            "gap": -2.11,
+            "width": 0.17,
+            "height": -1.01,
+            "eye_mouth": -9.44
+          },
+          "shut": true,
+          "tol": 4.0,
+          "ok": true
+        },
+        {
+          "id": "shy",
+          "ko": "수줍음",
+          "how": "뜬 눈 · 뜬 눈",
+          "d": {
+            "gap": 0.1,
+            "width": 0.18,
+            "height": 0.76,
+            "eye_mouth": -0.04
+          },
+          "shut": true,
+          "tol": 4.0,
+          "ok": true
+        },
+        {
+          "id": "pout",
+          "ko": "삐짐",
+          "how": "뜬 눈 · 뜬 눈",
+          "d": {
+            "gap": -2.25,
+            "width": 0.17,
+            "height": -7.03,
+            "eye_mouth": -2.05
+          },
+          "shut": true,
+          "tol": 4.0,
+          "ok": true
+        },
+        {
+          "id": "sad",
+          "ko": "울먹",
+          "how": "뜬 눈 · 뜬 눈",
+          "d": {
+            "gap": 0.49,
+            "width": 0.89,
+            "height": 2.13,
+            "eye_mouth": -0.48
+          },
+          "shut": true,
+          "tol": 4.0,
+          "ok": true
+        }
+      ],
+      "ref": "민머리 판",
+      "ref_vals": {
+        "gap": 0.2085,
+        "width": 0.2784,
+        "height": 0.2103,
+        "eye_mouth": 0.1608
+      },
+      "pass": 10,
+      "neck": {
+        "orig": 0.1279,
+        "after": 0.1279,
+        "std": 0.22,
+        "shrink_pct": 0.0,
+        "dy_px": 0.0,
+        "delta_hw_pp": 0.0,
+        "ok": true
+      }
+    },
+    "parts_grid": {
+      "used": true,
+      "sheets": {
+        "part1": {
+          "size": [
+            1254,
+            1254
+          ],
+          "cell": 627
+        },
+        "part2": {
+          "size": [
+            1254,
+            1254
+          ],
+          "cell": 627
+        },
+        "part3": {
+          "size": [
+            1254,
+            1254
+          ],
+          "cell": 627
+        },
+        "part4": {
+          "size": [
+            1254,
+            1254
+          ],
+          "cell": 627
+        }
+      },
+      "found": [
+        "arm_l",
+        "arm_r",
+        "bang_c",
+        "bang_l",
+        "bang_r",
+        "hair_back_l",
+        "hair_back_r",
+        "hair_inner",
+        "hair_side_l",
+        "hair_side_r",
+        "hair_top",
+        "hairpin",
+        "hairpin_low",
+        "hand_l",
+        "hand_r",
+        "inner",
+        "jacket_l",
+        "jacket_r",
+        "leg_l",
+        "leg_r",
+        "lower",
+        "neck"
+      ],
+      "count": 22,
+      "align": {
+        "hair_top": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bang_c": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "hairpin": [
+          0.92,
+          64.604,
+          35.458
+        ],
+        "hair_inner": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "hair_side_l": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "hair_side_r": [
+          1.0,
+          -5.845,
+          -3.896
+        ],
+        "neck": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "inner": [
+          1.0,
+          -3.896,
+          -3.896
+        ],
+        "jacket_l": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "jacket_r": [
+          0.97,
+          78.085,
+          105.819
+        ],
+        "lower": [
+          0.5995,
+          218.569,
+          351.933
+        ],
+        "hairpin_low": [
+          1.0,
+          38.965,
+          3.896
+        ],
+        "bang_l": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bang_r": [
+          1.0,
+          -5.845,
+          1.948
+        ],
+        "hair_back_l": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "hair_back_r": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_l": [
+          1.006,
+          -1.016,
+          -12.628
+        ],
+        "arm_r": [
+          0.9798,
+          17.582,
+          -14.601
+        ],
+        "hand_l": [
+          0.9083,
+          52.29,
+          49.672
+        ],
+        "hand_r": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leg_l": [
+          0.6489,
+          191.228,
+          535.611
+        ],
+        "leg_r": [
+          0.6111,
+          212.04,
+          588.98
+        ]
+      },
+      "parts": {
+        "hair_inner": {
+          "sheet": "part2",
+          "idx": 1,
+          "px": 252371,
+          "ratio": 1.331
+        },
+        "hair_back_l": {
+          "sheet": "part2",
+          "idx": 4,
+          "px": 15079,
+          "ratio": 1.331
+        },
+        "hair_back_r": {
+          "sheet": "part2",
+          "idx": 4,
+          "px": 55804,
+          "ratio": 1.331
+        },
+        "neck": {
+          "sheet": "part3",
+          "idx": 1,
+          "px": 8744,
+          "ratio": 1.006
+        },
+        "leg_l": {
+          "sheet": "part4",
+          "idx": 4,
+          "px": 59362,
+          "ratio": 1.157
+        },
+        "leg_r": {
+          "sheet": "part4",
+          "idx": 4,
+          "px": 57406,
+          "ratio": 1.157
+        },
+        "lower": {
+          "sheet": "part4",
+          "idx": 3,
+          "px": 196517,
+          "ratio": 1.157
+        },
+        "inner": {
+          "sheet": "part3",
+          "idx": 2,
+          "px": 240355,
+          "ratio": 1.006
+        },
+        "jacket_l": {
+          "sheet": "part3",
+          "idx": 3,
+          "px": 155252,
+          "ratio": 1.006
+        },
+        "jacket_r": {
+          "sheet": "part3",
+          "idx": 4,
+          "px": 126614,
+          "ratio": 1.006
+        },
+        "hand_l": {
+          "sheet": "part4",
+          "idx": 2,
+          "px": 18258,
+          "ratio": 0.856
+        },
+        "hand_r": {
+          "sheet": "part4",
+          "idx": 2,
+          "px": 20711,
+          "ratio": 0.856
+        },
+        "arm_l": {
+          "sheet": "part4",
+          "idx": 1,
+          "px": 229028,
+          "ratio": 0.856
+        },
+        "arm_r": {
+          "sheet": "part4",
+          "idx": 1,
+          "px": 192508,
+          "ratio": 0.856
+        },
+        "hairpin_low": {
+          "sheet": "part1",
+          "idx": 4,
+          "px": 16829,
+          "ratio": 1.771
+        },
+        "hair_top": {
+          "sheet": "part1",
+          "idx": 1,
+          "px": 99406,
+          "ratio": 1.771
+        },
+        "hair_side_l": {
+          "sheet": "part2",
+          "idx": 2,
+          "px": 70167,
+          "ratio": 1.331
+        },
+        "hair_side_r": {
+          "sheet": "part2",
+          "idx": 3,
+          "px": 73730,
+          "ratio": 1.331
+        },
+        "bang_l": {
+          "sheet": "part1",
+          "idx": 3,
+          "px": 48460,
+          "ratio": 1.771
+        },
+        "bang_r": {
+          "sheet": "part1",
+          "idx": 3,
+          "px": 45626,
+          "ratio": 1.771
+        },
+        "bang_c": {
+          "sheet": "part1",
+          "idx": 2,
+          "px": 88419,
+          "ratio": 1.771
+        },
+        "hairpin": {
+          "sheet": "part1",
+          "idx": 4,
+          "px": 7126,
+          "ratio": 1.771
+        }
+      }
+    },
+    "hair": {
+      "area": 0.199,
+      "front": 34864,
+      "back": 30793,
+      "behind": 670,
+      "pin": 4131,
+      "by": "parts_grid"
+    },
+    "shade": 1.004,
+    "parts": [
+      {
+        "id": "hair_inner",
+        "ko": "뒷머리 속",
+        "group": "머리카락",
+        "sides": [],
+        "pieces": 1,
+        "sway": ""
+      },
+      {
+        "id": "hair_back",
+        "ko": "뒷머리",
+        "group": "머리카락",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 2,
+        "sway": "bend"
+      },
+      {
+        "id": "jacket_back",
+        "ko": "겉옷 뒤",
+        "group": "몸",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 2,
+        "sway": ""
+      },
+      {
+        "id": "inner_back",
+        "ko": "안옷 뒤깃",
+        "group": "몸",
+        "sides": [],
+        "pieces": 1,
+        "sway": ""
+      },
+      {
+        "id": "neck",
+        "ko": "목",
+        "group": "몸",
+        "sides": [],
+        "pieces": 1,
+        "sway": ""
+      },
+      {
+        "id": "leg",
+        "ko": "다리",
+        "group": "몸",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 2,
+        "sway": ""
+      },
+      {
+        "id": "neck_shade",
+        "ko": "목 그림자",
+        "group": "몸",
+        "sides": [],
+        "pieces": 1,
+        "sway": ""
+      },
+      {
+        "id": "lower",
+        "ko": "하의",
+        "group": "몸",
+        "sides": [],
+        "pieces": 1,
+        "sway": "bend"
+      },
+      {
+        "id": "inner",
+        "ko": "안옷",
+        "group": "몸",
+        "sides": [],
+        "pieces": 1,
+        "sway": ""
+      },
+      {
+        "id": "jacket",
+        "ko": "겉옷",
+        "group": "몸",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 2,
+        "sway": "bend"
+      },
+      {
+        "id": "hand",
+        "ko": "손",
+        "group": "몸",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 2,
+        "sway": "rot"
+      },
+      {
+        "id": "arm",
+        "ko": "팔",
+        "group": "몸",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 2,
+        "sway": "rot"
+      },
+      {
+        "id": "hairpin_low",
+        "ko": "머리장식(하)",
+        "group": "머리카락",
+        "sides": [],
+        "pieces": 1,
+        "sway": "rot"
+      },
+      {
+        "id": "face",
+        "ko": "얼굴 바탕",
+        "group": "얼굴",
+        "sides": [],
+        "pieces": 1,
+        "sway": ""
+      },
+      {
+        "id": "cheek",
+        "ko": "볼",
+        "group": "얼굴",
+        "sides": [],
+        "pieces": 7,
+        "sway": ""
+      },
+      {
+        "id": "nose",
+        "ko": "코",
+        "group": "얼굴",
+        "sides": [],
+        "pieces": 1,
+        "sway": ""
+      },
+      {
+        "id": "mouth",
+        "ko": "입",
+        "group": "얼굴",
+        "sides": [],
+        "pieces": 14,
+        "sway": ""
+      },
+      {
+        "id": "teeth",
+        "ko": "이",
+        "group": "얼굴",
+        "sides": [],
+        "pieces": 3,
+        "sway": ""
+      },
+      {
+        "id": "tongue",
+        "ko": "혀",
+        "group": "얼굴",
+        "sides": [],
+        "pieces": 6,
+        "sway": ""
+      },
+      {
+        "id": "eye",
+        "ko": "흰자",
+        "group": "얼굴",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 32,
+        "sway": ""
+      },
+      {
+        "id": "iris",
+        "ko": "눈동자",
+        "group": "얼굴",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 27,
+        "sway": ""
+      },
+      {
+        "id": "hl",
+        "ko": "눈 하이라이트",
+        "group": "얼굴",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 27,
+        "sway": ""
+      },
+      {
+        "id": "lash",
+        "ko": "윗속눈썹",
+        "group": "얼굴",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 27,
+        "sway": ""
+      },
+      {
+        "id": "lid",
+        "ko": "아랫속눈썹",
+        "group": "얼굴",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 27,
+        "sway": ""
+      },
+      {
+        "id": "brow",
+        "ko": "눈썹",
+        "group": "얼굴",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 32,
+        "sway": ""
+      },
+      {
+        "id": "hair_side",
+        "ko": "옆머리",
+        "group": "머리카락",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 2,
+        "sway": "bend"
+      },
+      {
+        "id": "hair_top",
+        "ko": "윗머리",
+        "group": "머리카락",
+        "sides": [],
+        "pieces": 1,
+        "sway": ""
+      },
+      {
+        "id": "bang",
+        "ko": "앞머리 옆",
+        "group": "머리카락",
+        "sides": [
+          "L",
+          "R"
+        ],
+        "pieces": 2,
+        "sway": "bend"
+      },
+      {
+        "id": "bang_c",
+        "ko": "앞머리 가운데",
+        "group": "머리카락",
+        "sides": [],
+        "pieces": 1,
+        "sway": "bend"
+      },
+      {
+        "id": "hairpin",
+        "ko": "머리핀",
+        "group": "머리카락",
+        "sides": [],
+        "pieces": 1,
+        "sway": "rot"
+      }
+    ],
+    "canvas": {
+      "size": [
+        1153,
+        2048
+      ],
+      "scale": 1.2249,
+      "decomp": 0.5136986301369864,
+      "head_w": 362.4,
+      "head_h": 391.6
+    },
+    "garment_layers": {
+      "holes_filled": {
+        "hair_back_r": 1,
+        "inner": 1,
+        "hair_top": 195,
+        "hair_side_l": 139
+      },
+      "back_hair_filled": 0,
+      "neck_extend": {
+        "extended_up": 0,
+        "extended_down": 0,
+        "ai_neck": true,
+        "neck_px": 28098
+      },
+      "neck_collar_carved": {
+        "inner": 350
+      },
+      "outer_back_splits": {
+        "jacket_l": {
+          "back_layer": "jacket_back_l",
+          "px": 21057,
+          "share": 0.1342
+        },
+        "jacket_r": {
+          "back_layer": "jacket_back_r",
+          "px": 1560,
+          "share": 0.0122
+        }
+      },
+      "overlap_trimmed": {
+        "hand_l_clean": 533,
+        "hand_r_clean": 1206,
+        "arm_r_shoulder_under_jacket_r": 498,
+        "arm_l_over_inner": 384
+      },
+      "upper_hem_claimed": {
+        "inner": 5215
+      },
+      "bottom_extended": {
+        "leg_l": 8710,
+        "leg_r": 10726
+      },
+      "leg_tucked": {
+        "leg_l": 74,
+        "leg_r": 86
+      },
+      "hand_tucked": {},
+      "neck_shadow": {
+        "created": true,
+        "px": 3436
+      },
+      "neck_proportion": {
+        "orig": 0.1279,
+        "after": 0.1279,
+        "std": 0.22,
+        "shrink_pct": 0.0,
+        "dy_px": 0.0,
+        "delta_hw_pp": 0.0,
+        "ok": true
+      },
+      "body_order": [
+        {
+          "name": "jacket_back_l",
+          "part": "jacket_back_l",
+          "order": 19.4
+        },
+        {
+          "name": "jacket_back_r",
+          "part": "jacket_back_r",
+          "order": 19.6
+        },
+        {
+          "name": "inner_back",
+          "part": "inner_back",
+          "order": 19.8
+        },
+        {
+          "name": "neck",
+          "part": "neck",
+          "order": 20
+        },
+        {
+          "name": "leg_l",
+          "part": "leg_l",
+          "order": 20.4
+        },
+        {
+          "name": "leg_r",
+          "part": "leg_r",
+          "order": 20.6
+        },
+        {
+          "name": "lower",
+          "part": "lower",
+          "order": 21
+        },
+        {
+          "name": "inner",
+          "part": "inner",
+          "order": 22
+        },
+        {
+          "name": "jacket_l",
+          "part": "jacket_l",
+          "order": 22.4
+        },
+        {
+          "name": "jacket_r",
+          "part": "jacket_r",
+          "order": 22.6
+        },
+        {
+          "name": "hand_l",
+          "part": "hand_l",
+          "order": 22.8
+        },
+        {
+          "name": "hand_r",
+          "part": "hand_r",
+          "order": 22.9
+        },
+        {
+          "name": "arm_l",
+          "part": "arm_l",
+          "order": 23
+        },
+        {
+          "name": "arm_r",
+          "part": "arm_r",
+          "order": 24
+        }
+      ]
+    },
+    "crisp": {
+      "sprites": 0,
+      "k": 2.384
+    },
+    "rest_fit": {
+      "used": true,
+      "pixels": 1164846,
+      "share": 0.8426,
+      "layers": {
+        "hair_inner": 2087,
+        "hair_back_l": 365,
+        "hair_back_r": 21795,
+        "leg_l": 76923,
+        "leg_r": 74777,
+        "lower": 161079,
+        "inner": 176588,
+        "jacket_l": 39682,
+        "jacket_r": 52570,
+        "hand_l": 9433,
+        "hand_r": 9870,
+        "arm_l": 221680,
+        "arm_r": 187295,
+        "hairpin_low": 12308,
+        "hair_side_l": 2814,
+        "hair_side_r": 4863,
+        "hair_top": 14712,
+        "bang_l": 35621,
+        "bang_r": 33172,
+        "bang_c": 20954,
+        "hairpin": 6258
+      }
+    },
+    "rest": {
+      "psnr": 15.19,
+      "dE_median": 0.0,
+      "dE_p95": 120.17,
+      "face_dE_median": 2.45,
+      "hair_face": {
+        "px": 0,
+        "share": 0.0,
+        "at": null
+      },
+      "j_r": 4,
+      "j_median": 0.0,
+      "j_p95": 97.09,
+      "j_face_median": 1.41,
+      "spill": 0.0,
+      "j_floor_p95": 1.41
+    },
+    "export": {
+      "layers": 265,
+      "vertices": 12468,
+      "triangles": 17268,
+      "atlas": [
+        4083,
+        2205
+      ],
+      "atlas_kb": 4215,
+      "viewer_kb": 6648,
+      "editor_kb": 6846
+    }
+  },
+  "part_cell_crops": {
+    "part4": [
+      [
+        -165.6,
+        416.4,
+        1270.2
+      ],
+      [
+        -165.6,
+        416.4,
+        1270.2
+      ],
+      [
+        -0.6,
+        771.9,
+        940.2
+      ],
+      [
+        -0.6,
+        771.9,
+        940.2
+      ]
+    ],
+    "part3": [
+      [
+        -71.02,
+        381.48,
+        1081.04
+      ],
+      [
+        -71.02,
+        381.48,
+        1081.04
+      ],
+      [
+        -165.6,
+        416.4,
+        1270.2
+      ],
+      [
+        -165.6,
+        416.4,
+        1270.2
+      ]
+    ]
+  }
+}
