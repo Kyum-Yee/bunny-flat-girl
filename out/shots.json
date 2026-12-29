@@ -9,129 +9,129 @@
   "poses": [
    {
     "pose": "쉬는 자세",
-    "gap": 0.2293,
+    "gap": 0.2155,
     "over": 0.0,
     "joint": 0.0
    },
    {
     "pose": "고개 +25°",
-    "gap": 0.2704,
+    "gap": 0.2657,
     "over": 0.0,
     "joint": 0.0
    },
    {
     "pose": "고개 −25°",
-    "gap": 0.24,
+    "gap": 0.2308,
     "over": 0.0,
     "joint": 0.0
    },
    {
     "pose": "고개 숙임 15°",
-    "gap": 0.251,
-    "over": 0.0,
+    "gap": 0.2489,
+    "over": 0.0002,
     "joint": 0.0
    },
    {
     "pose": "고개 듦 15°",
-    "gap": 0.2542,
+    "gap": 0.2335,
     "over": 0.0,
     "joint": 0.0
    },
    {
     "pose": "기울기 +12°",
-    "gap": 0.2346,
-    "over": 0.0006,
+    "gap": 0.2236,
+    "over": 0.0002,
     "joint": 0.0
    },
    {
     "pose": "기울기 −12°",
-    "gap": 0.2769,
-    "over": 0.0006,
-    "joint": 0.0505
+    "gap": 0.265,
+    "over": 0.0004,
+    "joint": 0.0416
    },
    {
     "pose": "팔 −6°",
-    "gap": 0.2296,
+    "gap": 0.2125,
     "over": 0.0002,
     "joint": 0.0
    },
    {
     "pose": "팔 +12°",
-    "gap": 0.2486,
-    "over": 0.0046,
-    "joint": 0.0192
+    "gap": 0.2339,
+    "over": 0.004,
+    "joint": 0.0199
    },
    {
     "pose": "가닥 끝각 +",
-    "gap": 0.2816,
-    "over": 0.0084,
-    "joint": 0.0301
+    "gap": 0.2598,
+    "over": 0.0086,
+    "joint": 0.0201
    },
    {
     "pose": "가닥 끝각 −",
-    "gap": 0.2881,
-    "over": 0.0002,
-    "joint": 0.0
+    "gap": 0.2986,
+    "over": 0.0,
+    "joint": 0.0039
    },
    {
     "pose": "평온 몸짓 정점",
-    "gap": 0.2349,
-    "over": 0.0004,
-    "joint": 0.0045
+    "gap": 0.2274,
+    "over": 0.0,
+    "joint": 0.0037
    },
    {
     "pose": "미소 몸짓 정점",
-    "gap": 0.3767,
-    "over": 0.001,
-    "joint": 0.1327
+    "gap": 0.3663,
+    "over": 0.0006,
+    "joint": 0.1126
    },
    {
     "pose": "폭소 몸짓 정점",
-    "gap": 0.3454,
+    "gap": 0.3317,
     "over": 0.0055,
-    "joint": 0.1012
+    "joint": 0.0837
    },
    {
     "pose": "감탄 몸짓 정점",
-    "gap": 0.3425,
-    "over": 0.0055,
-    "joint": 0.1006
+    "gap": 0.3308,
+    "over": 0.0065,
+    "joint": 0.087
    },
    {
     "pose": "설렘 몸짓 정점",
-    "gap": 0.2977,
-    "over": 0.0004,
-    "joint": 0.0203
+    "gap": 0.3021,
+    "over": 0.0006,
+    "joint": 0.0231
    },
    {
     "pose": "윙크 몸짓 정점",
-    "gap": 0.3479,
-    "over": 0.0028,
-    "joint": 0.0896
+    "gap": 0.3578,
+    "over": 0.0026,
+    "joint": 0.0782
    },
    {
     "pose": "뿌듯 몸짓 정점",
-    "gap": 0.3771,
-    "over": 0.0038,
-    "joint": 0.0883
+    "gap": 0.3648,
+    "over": 0.0064,
+    "joint": 0.0703
    },
    {
     "pose": "수줍음 몸짓 정점",
-    "gap": 0.2653,
-    "over": 0.0011,
-    "joint": 0.0174
+    "gap": 0.2637,
+    "over": 0.0006,
+    "joint": 0.0075
    },
    {
     "pose": "삐짐 몸짓 정점",
-    "gap": 0.368,
+    "gap": 0.3715,
     "over": 0.0024,
-    "joint": 0.079
+    "joint": 0.069
    },
    {
     "pose": "울먹 몸짓 정점",
-    "gap": 0.2854,
-    "over": 0.0011,
-    "joint": 0.0244
+    "gap": 0.2668,
+    "over": 0.0006,
+    "joint": 0.0089
    }
   ],
   "ids": true
@@ -139,9 +139,9 @@
  "adversarial": {
   "eye_containment": {
    "ok": true,
-   "min_margin_px": 7.95,
+   "min_margin_px": 9.27,
    "worst_pose": "turn(-25,-15,6.25)",
-   "worst_layer": "lashL:calm",
+   "worst_layer": "eyeL:calm",
    "poses": 19
   },
   "bottom_crop": {
@@ -154,11 +154,11 @@
   "layer_harm": {
    "ok": true,
    "worst": {
-    "id": "neck_shade",
-    "top_px": 2149,
-    "med_dE": 7.95,
-    "p90_dE": 17.02,
-    "gt20_pct": 6.05
+    "id": "hair_side_l",
+    "top_px": 2498,
+    "med_dE": 5.9,
+    "p90_dE": 25.9,
+    "gt20_pct": 14.93
    },
    "flagged": []
   },
@@ -169,9 +169,9 @@
    "phantom_layers": [],
    "detail": {
     "hair_back_r": {
-     "area": 13754,
-     "rbp": 7054,
-     "rbp_ratio": 0.5129,
+     "area": 13722,
+     "rbp": 7052,
+     "rbp_ratio": 0.5139,
      "min_rbp": 327,
      "bad_comps": []
     }
@@ -188,11 +188,11 @@
     720,
     960
    ],
-   "kb": 10555,
-   "diff_mean": 3.235,
-   "diff_max": 16.329,
+   "kb": 10825,
+   "diff_mean": 3.239,
+   "diff_max": 16.37,
    "jumps": [],
-   "head_move": 52.731
+   "head_move": 52.734
   },
   "idle": {
    "ok": true,
@@ -202,9 +202,9 @@
     720,
     960
    ],
-   "kb": 11111,
-   "diff_mean": 0.576,
-   "diff_max": 2.033,
+   "kb": 11530,
+   "diff_mean": 0.579,
+   "diff_max": 2.052,
    "jumps": [],
    "head_move": 16.916
   },
@@ -216,11 +216,11 @@
     720,
     960
    ],
-   "kb": 6594,
-   "diff_mean": 0.115,
-   "diff_max": 0.61,
+   "kb": 6727,
+   "diff_mean": 0.116,
+   "diff_max": 0.631,
    "jumps": [],
-   "head_move": 0.808
+   "head_move": 0.805
   }
  }
 }

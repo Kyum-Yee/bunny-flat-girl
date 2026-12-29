@@ -1,6 +1,6 @@
 {
   "name": "bunny-flat-girl",
-  "source": "/Users/jakesmacair/프로젝트 파일/Oeuvre_Studio/라투디/작품_bunny-flat-girl/ref/flat_standing.png",
+  "source": "ref/flat_standing.png",
   "size": [
     941,
     1672
@@ -977,10 +977,6 @@
         "check": "ok"
       }
     },
-    "matte_junk": {
-      "cutout": 0.0,
-      "bald": 0.0
-    },
     "cells_iou": [
       0.999,
       0.999,
@@ -1007,6 +1003,10 @@
       "n": 2,
       "sheets": 5,
       "ratio": 1.014
+    },
+    "matte_junk": {
+      "cutout": 0.0,
+      "bald": 0.0
     },
     "reg_cutout": {
       "ncc_before": 0.997,
@@ -1048,7 +1048,7 @@
       "used": true,
       "sheets": 29,
       "total": 29,
-      "replaced": 154
+      "replaced": 156
     },
     "face": {
       "cell": [
@@ -1076,15 +1076,17 @@
         288,
         439
       ],
-      "sprites": 236,
+      "sprites": 238,
       "skinfx": {
-        "smile": 0.01,
-        "laugh": 0.019,
-        "wow": 0.01,
-        "love": 0.068,
-        "proud": 0.003,
-        "shy": 0.021,
-        "pout": 0.007
+        "smile": 0.06,
+        "laugh": 0.077,
+        "wow": 0.064,
+        "love": 0.146,
+        "wink": 0.068,
+        "proud": 0.068,
+        "shy": 0.094,
+        "pout": 0.083,
+        "sad": 0.048
       }
     },
     "place": {
@@ -1095,11 +1097,11 @@
         0.991
       ],
       "face_ncc": [
-        0.592,
-        0.613
+        0.593,
+        0.614
       ],
       "face_shift": [
-        1.0,
+        1.01,
         1.06
       ],
       "skin_gain": [
@@ -1280,8 +1282,8 @@
           "d": {
             "gap": 0.52,
             "width": 0.03,
-            "height": -4.43,
-            "eye_mouth": 0.55
+            "height": -4.7,
+            "eye_mouth": 0.83
           },
           "shut": true,
           "tol": 4.0,
@@ -1294,8 +1296,8 @@
           "d": {
             "gap": -3.51,
             "width": -0.54,
-            "height": -6.48,
-            "eye_mouth": -7.18
+            "height": -6.34,
+            "eye_mouth": -7.31
           },
           "shut": true,
           "tol": 4.0,
@@ -1308,8 +1310,8 @@
           "d": {
             "gap": -0.49,
             "width": 0.91,
-            "height": 5.68,
-            "eye_mouth": -9.28
+            "height": 5.41,
+            "eye_mouth": -9.01
           },
           "shut": true,
           "tol": 4.0,
@@ -1322,8 +1324,8 @@
           "d": {
             "gap": -0.59,
             "width": 0.87,
-            "height": -3.88,
-            "eye_mouth": -0.33
+            "height": -3.75,
+            "eye_mouth": -0.47
           },
           "shut": true,
           "tol": 4.0,
@@ -1336,8 +1338,8 @@
           "d": {
             "gap": -0.89,
             "width": -0.38,
-            "height": -2.79,
-            "eye_mouth": -2.4
+            "height": -2.93,
+            "eye_mouth": -2.26
           },
           "shut": true,
           "tol": 4.0,
@@ -1350,8 +1352,8 @@
           "d": {
             "gap": -2.11,
             "width": 0.17,
-            "height": -1.01,
-            "eye_mouth": -9.44
+            "height": -2.24,
+            "eye_mouth": -8.21
           },
           "shut": true,
           "tol": 4.0,
@@ -1364,8 +1366,8 @@
           "d": {
             "gap": 0.1,
             "width": 0.18,
-            "height": 0.76,
-            "eye_mouth": -0.04
+            "height": -3.61,
+            "eye_mouth": 1.05
           },
           "shut": true,
           "tol": 4.0,
@@ -1378,8 +1380,8 @@
           "d": {
             "gap": -2.25,
             "width": 0.17,
-            "height": -7.03,
-            "eye_mouth": -2.05
+            "height": -8.26,
+            "eye_mouth": -0.83
           },
           "shut": true,
           "tol": 4.0,
@@ -1409,8 +1411,8 @@
       },
       "pass": 10,
       "neck": {
-        "orig": 0.1279,
-        "after": 0.1279,
+        "orig": 0.1306,
+        "after": 0.1306,
         "std": 0.22,
         "shrink_pct": 0.0,
         "dy_px": 0.0,
@@ -1727,7 +1729,7 @@
     "iris_tone": [
       -20.8,
       -3.0,
-      11.8
+      11.5
     ],
     "shade": 1.004,
     "parts": [
@@ -1754,16 +1756,6 @@
         "ko": "하의 뒷면",
         "group": "몸",
         "sides": [],
-        "pieces": 1,
-        "sway": ""
-      },
-      {
-        "id": "jacket_back",
-        "ko": "겉옷 뒤",
-        "group": "몸",
-        "sides": [
-          "L"
-        ],
         "pieces": 1,
         "sway": ""
       },
@@ -1872,7 +1864,7 @@
         "ko": "볼",
         "group": "얼굴",
         "sides": [],
-        "pieces": 7,
+        "pieces": 9,
         "sway": ""
       },
       {
@@ -2046,20 +2038,15 @@
       "neck_collar_carved": {
         "inner": 350
       },
-      "outer_back_splits": {
-        "jacket_l": {
-          "back_layer": "jacket_back_l",
-          "px": 4931,
-          "share": 0.0295
-        }
-      },
+      "outer_back_splits": {},
       "overlap_trimmed": {
         "lower_behind_arm": 224,
         "hand_l_clean": 892,
         "hand_r_clean": 1563,
-        "arm_l_shoulder_under_jacket_l": 94,
+        "arm_l_shoulder_under_jacket_l": 1345,
         "jacket_l_under_arm": 44342,
         "jacket_r_under_arm": 34137,
+        "inner_sleeve_under_arms": 8848,
         "arm_l_over_inner": 385
       },
       "upper_hem_claimed": {
@@ -2083,8 +2070,8 @@
         "px": 3436
       },
       "neck_proportion": {
-        "orig": 0.1279,
-        "after": 0.1279,
+        "orig": 0.1306,
+        "after": 0.1306,
         "std": 0.22,
         "shrink_pct": 0.0,
         "dy_px": 0.0,
@@ -2096,11 +2083,6 @@
           "name": "lower_back",
           "part": "lower_back",
           "order": 19.3
-        },
-        {
-          "name": "jacket_back_l",
-          "part": "jacket_back_l",
-          "order": 19.4
         },
         {
           "name": "inner_back",
@@ -2170,38 +2152,38 @@
     },
     "rest_fit": {
       "used": true,
-      "pixels": 1245590,
-      "share": 0.901,
+      "pixels": 1241196,
+      "share": 0.8979,
       "layers": {
-        "hair_inner": 3092,
-        "hair_back_r": 23214,
-        "lower_back": 9952,
-        "leg_l": 66940,
-        "leg_r": 69504,
+        "hair_inner": 3945,
+        "hair_back_r": 22705,
+        "lower_back": 9950,
+        "leg_l": 66852,
+        "leg_r": 69498,
         "lower": 162356,
-        "inner": 197374,
-        "jacket_l": 72219,
-        "jacket_r": 75412,
-        "hand_l": 13709,
-        "hand_r": 14723,
-        "arm_l": 221040,
-        "arm_r": 185104,
-        "hairpin_low": 12979,
-        "hair_side_l": 879,
-        "hair_side_r": 1841,
-        "hair_top": 14732,
-        "bang_l": 35621,
-        "bang_r": 33172,
-        "bang_c": 20964,
-        "hairpin": 6258,
-        "irisL:calm": 2252,
-        "irisR:calm": 2253
+        "inner": 197049,
+        "jacket_l": 72424,
+        "jacket_r": 75112,
+        "hand_l": 14085,
+        "hand_r": 15286,
+        "arm_l": 220187,
+        "arm_r": 183807,
+        "hairpin_low": 13506,
+        "hair_side_l": 816,
+        "hair_side_r": 26,
+        "hair_top": 14575,
+        "bang_l": 35622,
+        "bang_r": 31500,
+        "bang_c": 20975,
+        "hairpin": 6257,
+        "irisL:calm": 2332,
+        "irisR:calm": 2331
       }
     },
     "rest": {
-      "psnr": 20.24,
+      "psnr": 20.09,
       "dE_median": 0.0,
-      "dE_p95": 41.19,
+      "dE_p95": 42.47,
       "face_dE_median": 2.0,
       "hair_face": {
         "px": 0,
@@ -2210,32 +2192,33 @@
       },
       "j_r": 4,
       "j_median": 0.0,
-      "j_p95": 12.45,
+      "j_p95": 12.65,
       "j_face_median": 1.41,
       "spill": 0.0,
       "j_floor_p95": 1.41
     },
     "export": {
-      "layers": 264,
-      "vertices": 12113,
-      "triangles": 16606,
+      "layers": 265,
+      "vertices": 46834,
+      "triangles": 74492,
       "atlas": [
-        4078,
-        2077
+        4087,
+        2357
       ],
-      "atlas_kb": 3799,
-      "viewer_kb": 6078,
-      "editor_kb": 6279
+      "atlas_kb": 4062,
+      "viewer_kb": 8152,
+      "editor_kb": 8356
     },
     "cubism": {
       "zip_path": "out/bunny-flat-girl_cubism.zip",
       "slug": "bunny-flat-girl",
-      "size_kb": 5455,
-      "moc3_kb": 582,
+      "size_kb": 6071,
+      "moc3_kb": 2022,
       "tex_size": 4096,
+      "min_uv_margin_px": 2.0,
       "parts": 5,
       "deformers": 3,
-      "drawables": 264,
+      "drawables": 265,
       "parameters": 30,
       "masks": 64,
       "expressions": 10,
